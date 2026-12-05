@@ -1,0 +1,19 @@
+node_modules
+.next
+out
+build
+*.tsbuildinfo
+next-env.d.ts
+.env
+.env*.local
+!.env.example
+.vercel
+.DS_Store
+npm-debug.log*
+
+# tillfällig uppackning av presentationen
+.pptx-extract/
+
+# Ej del av webbplatsen
+*.pptx
+.claude/settings.local.json

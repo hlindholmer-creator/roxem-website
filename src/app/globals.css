@@ -1,0 +1,453 @@
+@import "tailwindcss";
+
+/* ─────────────────────────────────────────────────────────────
+   Roxem designsystem
+   Färgschema hämtat från presentationen "Infrastructure Investment
+   Strategy" (skogsgrön, krämvit, orange, salvia).
+   Kontrastvärden (WCAG 2.2) är kontrollerade för textkombinationerna:
+     ink        #12251D på paper / card ........... 14,2:1 / 15,4:1
+     ink-2      #4A5A52 på paper / card ........... 6,5:1 / 7,0:1
+     orange-ink #9C4708 på paper / card / wash .... 5,6:1 / 6,1:1 / 5,1:1
+     midnight   #12251D på orange #FF861B ......... 6,6:1  (primärknapp)
+     orange     #FF861B på midnight / navy ........ 6,6:1 / 5,6:1
+     mist       #9DB59A på midnight / navy ........ 7,3:1 / 6,1:1
+     mist-2     #8DA592 på midnight / navy ........ 6,1:1 / 5,1:1
+     snow       #F4F1EA på midnight / navy ........ 14,2:1 / 12,0:1
+     field      #76857C (fältkant) på paper / card  3,4:1 / 3,7:1
+   Vit text på orange (2,4:1) underkänns och används därför inte.
+   ───────────────────────────────────────────────────────────── */
+
+@theme {
+  --color-midnight: #12251d;
+  --color-navy: #1b3328;
+  --color-navy-2: #223d31;
+  --color-line-dark: #2e4c3d;
+  --color-line-dark-2: #4a5a52;
+
+  --color-orange: #ff861b;
+  --color-orange-hover: #ff9a40;
+  --color-orange-ink: #9c4708;
+  --color-orange-wash: #f6e4d2;
+
+  --color-paper: #f4f1ea;
+  --color-white: #ffffff;
+  --color-card: #fbfaf6;
+  --color-sage: #c9d6ce;
+  --color-sage-wash: #e4ece7;
+  --color-ink: #12251d;
+  --color-ink-2: #4a5a52;
+  --color-line: #ded9cd;
+  --color-line-strong: #ccc6b8;
+  --color-field: #76857c;
+
+  --color-mist: #9db59a;
+  --color-mist-2: #8da592;
+  --color-snow: #f4f1ea;
+
+  --color-success: #1d7a4b;
+  --color-success-dark: #4cc38a;
+  --color-danger: #b42318;
+  --color-danger-dark: #ff8a80;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-poppins), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SFMono-Regular", monospace;
+
+  --container-site: 82rem;
+  --container-prose: 40rem;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    background: var(--color-midnight);
+  }
+
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    font-feature-settings: "cv11", "ss01";
+    -webkit-font-smoothing: antialiased;
+  }
+
+  @media (min-width: 768px) {
+    body {
+      font-size: 1.125rem;
+    }
+  }
+
+  /* Rubriker sätts i Poppins. Klasser som .type-label (lager components) vinner. */
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-heading);
+    font-feature-settings: normal;
+  }
+
+  ::selection {
+    background: var(--color-orange);
+    color: var(--color-midnight);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-orange-ink);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  .on-dark :focus-visible,
+  .on-dark:focus-visible {
+    outline-color: var(--color-orange);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* ── Typografi ──────────────────────────────────────────────── */
+@layer components {
+  .type-display {
+    font-size: clamp(2.5rem, 1.55rem + 3.9vw, 5rem);
+    line-height: 1.03;
+    letter-spacing: -0.035em;
+    font-weight: 600;
+    text-wrap: balance;
+  }
+  .type-h1 {
+    font-size: clamp(2.25rem, 1.6rem + 2.7vw, 4rem);
+    line-height: 1.06;
+    letter-spacing: -0.032em;
+    font-weight: 600;
+    text-wrap: balance;
+  }
+  .type-h2 {
+    font-size: clamp(1.875rem, 1.4rem + 2vw, 3rem);
+    line-height: 1.1;
+    letter-spacing: -0.028em;
+    font-weight: 600;
+    text-wrap: balance;
+  }
+  .type-h3 {
+    font-size: 1.3125rem;
+    line-height: 1.3;
+    letter-spacing: -0.014em;
+    font-weight: 600;
+  }
+  .type-lead {
+    font-size: clamp(1.125rem, 1.03rem + 0.4vw, 1.3125rem);
+    line-height: 1.55;
+    letter-spacing: -0.006em;
+    text-wrap: pretty;
+  }
+  .type-label {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    line-height: 1.4;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+  .type-small {
+    font-size: 0.9375rem;
+    line-height: 1.55;
+  }
+  .tabular {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum";
+  }
+  .prose-roxem > * + * {
+    margin-top: 1.1em;
+  }
+  .prose-roxem p,
+  .prose-roxem li {
+    text-wrap: pretty;
+  }
+  .prose-roxem a {
+    color: var(--color-orange-ink);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    text-decoration-thickness: 1px;
+  }
+  .prose-roxem a:hover {
+    text-decoration-thickness: 2px;
+  }
+  .prose-roxem ul {
+    list-style: none;
+    padding: 0;
+  }
+  .prose-roxem ul > li {
+    position: relative;
+    padding-left: 1.25rem;
+  }
+  .prose-roxem ul > li + li {
+    margin-top: 0.4em;
+  }
+  .prose-roxem ul > li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.78em;
+    width: 0.5rem;
+    height: 1px;
+    background: var(--color-orange-ink);
+  }
+
+  /* Layout */
+  .container-site {
+    width: 100%;
+    max-width: var(--container-site);
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 4vw, 3rem);
+  }
+  .section-y {
+    padding-block: clamp(4.5rem, 3rem + 6vw, 8.5rem);
+  }
+  .section-y-sm {
+    padding-block: clamp(3.5rem, 2.5rem + 4vw, 6rem);
+  }
+
+  /* Tekniskt rutnät som bakgrund i mörka partier */
+  .grid-lines-dark {
+    background-image:
+      linear-gradient(to right, rgb(255 255 255 / 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(255 255 255 / 0.045) 1px, transparent 1px);
+    background-size: 64px 64px;
+  }
+
+  /* Formulärfält */
+  .field {
+    display: block;
+    width: 100%;
+    min-height: 3rem;
+    border: 1px solid var(--color-field);
+    border-radius: 4px;
+    background: var(--color-white);
+    padding: 0.65rem 0.85rem;
+    color: var(--color-ink);
+    font-size: 1rem;
+    line-height: 1.5;
+    transition: border-color 150ms, box-shadow 150ms;
+  }
+  .field:hover {
+    border-color: var(--color-ink-2);
+  }
+  .field:focus-visible {
+    outline: none;
+    border-color: var(--color-ink);
+    box-shadow: 0 0 0 3px rgb(255 134 27 / 0.45);
+  }
+  .field[aria-invalid="true"] {
+    border-color: var(--color-danger);
+  }
+
+  /* Fält i mörka partier – kantlinjen mist-2 ger 5,1:1 mot navy */
+  .field-dark {
+    display: block;
+    min-height: 3rem;
+    border: 1px solid var(--color-mist-2);
+    border-radius: 0;
+    background: var(--color-midnight);
+    padding: 0.6rem 0.85rem;
+    color: var(--color-snow);
+    line-height: 1.4;
+    transition: border-color 150ms, box-shadow 150ms;
+  }
+  .field-dark:hover {
+    border-color: var(--color-mist);
+  }
+  .field-dark:focus-visible {
+    outline: none;
+    border-color: var(--color-orange);
+    box-shadow: 0 0 0 3px rgb(255 134 27 / 0.35);
+  }
+  .field-dark[aria-invalid="true"] {
+    border-color: var(--color-danger-dark);
+  }
+  .field-dark option {
+    background: var(--color-white);
+    color: var(--color-ink);
+  }
+
+  /* Range-reglage */
+  .range {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 2.75rem;
+    background: transparent;
+    cursor: pointer;
+    --fill: 50%;
+  }
+  .range::-webkit-slider-runnable-track {
+    height: 2px;
+    background: linear-gradient(
+      to right,
+      var(--color-orange) var(--fill),
+      var(--color-line-dark-2) var(--fill)
+    );
+  }
+  .range::-moz-range-track {
+    height: 2px;
+    background: var(--color-line-dark-2);
+  }
+  .range::-moz-range-progress {
+    height: 2px;
+    background: var(--color-orange);
+  }
+  .range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 1.25rem;
+    height: 1.25rem;
+    margin-top: calc(-0.625rem + 1px);
+    border-radius: 999px;
+    background: var(--color-midnight);
+    border: 2px solid var(--color-orange);
+    transition: transform 150ms;
+  }
+  .range::-moz-range-thumb {
+    width: 1rem;
+    height: 1rem;
+    border-radius: 999px;
+    background: var(--color-midnight);
+    border: 2px solid var(--color-orange);
+  }
+  .range:hover::-webkit-slider-thumb {
+    transform: scale(1.15);
+  }
+  .range:focus-visible {
+    outline: none;
+  }
+  .range:focus-visible::-webkit-slider-thumb {
+    box-shadow: 0 0 0 4px rgb(255 134 27 / 0.45);
+  }
+  .range:focus-visible::-moz-range-thumb {
+    box-shadow: 0 0 0 4px rgb(255 134 27 / 0.45);
+  }
+
+  /* Dragspel (FAQ) med inbyggd <details> */
+  .faq-item summary {
+    list-style: none;
+    cursor: pointer;
+  }
+  .faq-item summary::-webkit-details-marker {
+    display: none;
+  }
+  .faq-item .faq-icon {
+    transition: transform 250ms var(--ease-out-soft);
+  }
+  .faq-item[open] .faq-icon {
+    transform: rotate(45deg);
+  }
+  @supports (interpolate-size: allow-keywords) {
+    .faq-item {
+      interpolate-size: allow-keywords;
+    }
+    .faq-item::details-content {
+      block-size: 0;
+      overflow: hidden;
+      transition:
+        block-size 300ms var(--ease-out-soft),
+        content-visibility 300ms allow-discrete;
+    }
+    .faq-item[open]::details-content {
+      block-size: auto;
+    }
+  }
+}
+
+/* ── Rörelse ─────────────────────────────────────────────────
+   Allt innehåll är synligt utan animation. Rörelser läggs bara på när
+   webbläsaren stöder det och användaren inte valt reducerad rörelse.   */
+@keyframes trace-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes flow-dash {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes draw-line {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes pulse-dot {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .trace-track {
+    transform-box: fill-box;
+    animation: trace-scroll var(--trace-duration, 28s) linear infinite;
+  }
+  [data-paused="true"] .trace-track,
+  [data-paused="true"] .flow-line,
+  [data-paused="true"] .live-dot {
+    animation-play-state: paused;
+  }
+  .flow-line {
+    stroke-dasharray: 4 8;
+    animation: flow-dash 1.4s linear infinite;
+  }
+  .live-dot {
+    animation: pulse-dot 2.4s ease-in-out infinite;
+  }
+
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
+    .draw-x {
+      transform-origin: left center;
+      animation: draw-line linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 40%;
+    }
+  }
+}
