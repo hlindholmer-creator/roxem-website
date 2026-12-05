@@ -53,6 +53,51 @@
   --font-heading: var(--font-poppins), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, "SFMono-Regular", monospace;
 
+  /* ── Typskala ─────────────────────────────────────────────
+     En central skala. Varje roll har en .type-*-klass nedan som sätter
+     familj, vikt, storlek, radavstånd och spärrning. Färg sätts med
+     paletten (se färgroller i docs/redesign-log.md, steg 2).          */
+  --text-caption: 0.75rem; /* 12 px */
+  --text-caption--line-height: 1.5;
+  --text-small: 0.875rem; /* 14 px */
+  --text-small--line-height: 1.55;
+  --text-body: 1rem; /* 16 px */
+  --text-body--line-height: 1.65;
+  --text-body-lg: clamp(1.0625rem, 1rem + 0.25vw, 1.125rem); /* 17 → 18 px */
+  --text-body-lg--line-height: 1.65;
+  --text-lead: clamp(1.125rem, 1.03rem + 0.4vw, 1.3125rem); /* 18 → 21 px */
+  --text-lead--line-height: 1.55;
+  --text-heading-xs: 1.25rem; /* 20 px – H3, korttitlar, FAQ-frågor */
+  --text-heading-xs--line-height: 1.35;
+  --text-heading-sm: clamp(1.5rem, 1.3rem + 0.9vw, 1.875rem); /* 24 → 30 px */
+  --text-heading-sm--line-height: 1.2;
+  --text-heading-lg: clamp(1.875rem, 1.35rem + 2.2vw, 3rem); /* 30 → 48 px */
+  --text-heading-lg--line-height: 1.12;
+  --text-display: clamp(2.25rem, 1.45rem + 3.4vw, 4.5rem); /* 36 → 72 px */
+  --text-display--line-height: 1.08;
+  /* Namngivna undantag för datavisningar (50 Hz, kalkylatorns resultat,
+     erfarenhetssiffror). Steg 4 avgör var de används. */
+  --text-data-display: clamp(3.5rem, 3rem + 2vw, 5rem); /* 56 → 80 px */
+  --text-data-display--line-height: 1;
+  --text-data-unit: 1.5rem; /* 24 px – enhet bredvid data-display */
+  --text-data-unit--line-height: 1;
+
+  /* ── Avstånd ──────────────────────────────────────────────
+     Sektionsrytm (mobil → skrivbord). Tilldelas sektioner i steg 3;
+     .section-y behåller nuvarande värde tills dess.                   */
+  --spacing-section-major: clamp(5rem, 3rem + 7.5vw, 9.5rem); /* 80 → 152 px */
+  --spacing-section-standard: clamp(3.5rem, 2.4rem + 4.6vw, 6.5rem); /* 56 → 104 px */
+  --spacing-section-compact: clamp(2.75rem, 2rem + 3.2vw, 4.5rem); /* 44 → 72 px */
+  /* Inre rytm i ett sektionshuvud och mellan block */
+  --spacing-eyebrow-heading: 1.25rem; /* 20 px */
+  --spacing-heading-intro: 1.5rem; /* 24 px */
+  --spacing-intro-content: clamp(2.5rem, 1.9rem + 2.4vw, 4rem); /* 40 → 64 px */
+  --spacing-component-gap: clamp(1.5rem, 1.2rem + 1.2vw, 2.5rem); /* 24 → 40 px */
+  --spacing-block-gap: clamp(4rem, 3rem + 3.2vw, 6rem); /* 64 → 96 px */
+
+  /* ── Interaktion ─────────────────────────────────────────── */
+  --size-touch: 2.75rem; /* 44 px minsta träffyta på mobil */
+
   --container-site: 82rem;
   --container-prose: 40rem;
 
@@ -72,41 +117,28 @@
     background: var(--color-paper);
     color: var(--color-ink);
     font-family: var(--font-sans);
-    font-size: 1.0625rem;
-    line-height: 1.65;
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
     font-feature-settings: "cv11", "ss01";
     -webkit-font-smoothing: antialiased;
   }
 
-  @media (min-width: 768px) {
-    body {
-      font-size: 1.125rem;
-    }
-  }
-
-  /* Rubriker sätts i Poppins. Klasser som .type-label (lager components) vinner. */
-  h1,
-  h2,
-  h3,
-  h4 {
-    font-family: var(--font-heading);
-    font-feature-settings: normal;
-  }
+  /* Rubrikernas typsnitt kommer från .type-*-klasserna, inte från elementet:
+     Poppins bara i display, heading-lg och heading-sm (H1/H2). */
 
   ::selection {
     background: var(--color-orange);
     color: var(--color-midnight);
   }
 
+  /* En fokusmarkering för ljusa och mörka ytor: ett mörkgrönt inre band
+     (syns mot kräm, vitt och orange) och en orange yttre ring (syns mot
+     mörkgrönt). Kontrast: midnight mot paper 14,2:1, orange mot midnight
+     6,6:1, midnight mot orange 6,6:1. */
   :focus-visible {
-    outline: 2px solid var(--color-orange-ink);
-    outline-offset: 3px;
-    border-radius: 2px;
-  }
-
-  .on-dark :focus-visible,
-  .on-dark:focus-visible {
-    outline-color: var(--color-orange);
+    outline: 2px solid var(--color-orange);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 2px var(--color-midnight);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -125,66 +157,124 @@
 
 /* ── Typografi ──────────────────────────────────────────────── */
 @layer components {
-  /* Poppins är bredare och har högre versaler än Inter: något mindre storlekar,
-     luftigare radavstånd (plats för Å/Ä/Ö) och mindre negativ spärrning.
-     Långa svenska sammansättningar avstavas i stället för att flöda över på mobil. */
+  /* Rubriker (H1/H2): Poppins 600. Poppins är bredare och har högre versaler än
+     Inter: luftigt radavstånd (plats för Å/Ä/Ö) och måttlig negativ spärrning.
+     Långa svenska sammansättningar avstavas i stället för att flöda över. */
   .type-display,
-  .type-h1,
-  .type-h2,
-  .type-h3 {
+  .type-heading-lg,
+  .type-heading-sm {
     font-family: var(--font-heading);
     font-feature-settings: normal;
     font-weight: 600;
     overflow-wrap: break-word;
-  }
-  .type-display,
-  .type-h1,
-  .type-h2 {
     text-wrap: balance;
     hyphens: auto;
     hyphenate-limit-chars: 12 5 5;
   }
   .type-display {
-    font-size: clamp(2.25rem, 1.45rem + 3.4vw, 4.5rem);
-    line-height: 1.08;
+    font-size: var(--text-display);
+    line-height: var(--text-display--line-height);
     letter-spacing: -0.028em;
   }
-  .type-h1 {
-    font-size: clamp(2rem, 1.45rem + 2.4vw, 3.5rem);
-    line-height: 1.1;
-    letter-spacing: -0.025em;
+  .type-heading-lg {
+    font-size: var(--text-heading-lg);
+    line-height: var(--text-heading-lg--line-height);
+    letter-spacing: -0.024em;
   }
-  .type-h2 {
-    font-size: clamp(1.75rem, 1.35rem + 1.7vw, 2.75rem);
-    line-height: 1.14;
-    letter-spacing: -0.022em;
+  .type-heading-sm {
+    font-size: var(--text-heading-sm);
+    line-height: var(--text-heading-sm--line-height);
+    letter-spacing: -0.018em;
   }
-  .type-h3 {
-    font-size: 1.25rem;
-    line-height: 1.35;
-    letter-spacing: -0.01em;
+  /* H3 och nedåt, korttitlar, FAQ-frågor: Inter 600 */
+  .type-heading-xs {
+    font-size: var(--text-heading-xs);
+    line-height: var(--text-heading-xs--line-height);
+    letter-spacing: -0.012em;
+    font-weight: 600;
+    text-wrap: balance;
   }
+
+  /* Löptext: Inter. Färg och familj ärvs, så font-mono/tabular kan läggas på. */
   .type-lead {
-    font-size: clamp(1.125rem, 1.03rem + 0.4vw, 1.3125rem);
-    line-height: 1.55;
+    font-size: var(--text-lead);
+    line-height: var(--text-lead--line-height);
     letter-spacing: -0.006em;
+    font-weight: 400;
     text-wrap: pretty;
   }
+  .type-body-lg {
+    font-size: var(--text-body-lg);
+    line-height: var(--text-body-lg--line-height);
+    font-weight: 400;
+  }
+  .type-body {
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+    font-weight: 400;
+  }
+  .type-small {
+    font-size: var(--text-small);
+    line-height: var(--text-small--line-height);
+    font-weight: 400;
+  }
+  .type-caption {
+    font-size: var(--text-caption);
+    line-height: var(--text-caption--line-height);
+    font-weight: 400;
+  }
+  /* Knappar: en typografi för alla storlekar och varianter */
+  .type-button {
+    font-size: var(--text-body);
+    line-height: 1.25;
+    font-weight: 500;
+    letter-spacing: -0.005em;
+  }
+
+  /* Geist Mono – endast mätvärden, enheter, axlar, dataetiketter,
+     funktionella id:n och utvalda etiketter (eyebrows, panelrubriker). */
   .type-label {
     font-family: var(--font-mono);
-    font-size: 0.75rem;
+    font-size: var(--text-caption);
     line-height: 1.4;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     font-weight: 500;
   }
-  .type-small {
-    font-size: 0.9375rem;
-    line-height: 1.55;
+  .type-data-sm {
+    font-family: var(--font-mono);
+    font-size: var(--text-caption);
+    line-height: 1.4;
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+  }
+  .type-data {
+    font-family: var(--font-mono);
+    font-size: var(--text-small);
+    line-height: 1.4;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+  }
+  /* Stora siffror (namngivet undantag, Inter 600) */
+  .type-data-display {
+    font-size: var(--text-data-display);
+    line-height: var(--text-data-display--line-height);
+    letter-spacing: -0.04em;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  .type-data-unit {
+    font-size: var(--text-data-unit);
+    line-height: var(--text-data-unit--line-height);
+    letter-spacing: -0.01em;
+    font-weight: 500;
   }
   .tabular {
     font-variant-numeric: tabular-nums;
-    font-feature-settings: "tnum";
+  }
+  .prose-roxem {
+    font-size: var(--text-body-lg);
+    line-height: var(--text-body-lg--line-height);
   }
   .prose-roxem > * + * {
     margin-top: 1.1em;
@@ -230,11 +320,44 @@
     margin-inline: auto;
     padding-inline: clamp(1.25rem, 4vw, 3rem);
   }
+  /* Nuvarande sektionsrytm (oförändrad i steg 2). */
   .section-y {
     padding-block: clamp(4.5rem, 3rem + 6vw, 8.5rem);
   }
-  .section-y-sm {
-    padding-block: clamp(3.5rem, 2.5rem + 4vw, 6rem);
+  /* Semantiska sektionstyper – tilldelas i steg 3. */
+  .section-y-major {
+    padding-block: var(--spacing-section-major);
+  }
+  .section-y-standard {
+    padding-block: var(--spacing-section-standard);
+  }
+  .section-y-compact {
+    padding-block: var(--spacing-section-compact);
+  }
+
+  /* Större träffyta utan att ändra det synliga: minst 44 × 44 px runt
+     kontrollen. Används på små reglage (enhetsväljare, pausknapp). */
+  .hit-area {
+    position: relative;
+  }
+  .hit-area::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: max(100%, var(--size-touch));
+    height: max(100%, var(--size-touch));
+    transform: translate(-50%, -50%);
+  }
+
+  /* Fokusmarkering på en wrapper när en dold kontroll inuti har fokus
+     (segmenterade radioknappar). Samma ring som :focus-visible. */
+  .focus-ring-within:has(:focus-visible) {
+    outline: 2px solid var(--color-orange);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 2px var(--color-midnight);
+    position: relative;
+    z-index: 1;
   }
 
   /* Tekniskt rutnät som bakgrund i mörka partier */
@@ -255,7 +378,7 @@
     background: var(--color-white);
     padding: 0.65rem 0.85rem;
     color: var(--color-ink);
-    font-size: 1rem;
+    font-size: var(--text-body);
     line-height: 1.5;
     transition: border-color 150ms, box-shadow 150ms;
   }
@@ -263,9 +386,7 @@
     border-color: var(--color-ink-2);
   }
   .field:focus-visible {
-    outline: none;
     border-color: var(--color-ink);
-    box-shadow: 0 0 0 3px rgb(255 134 27 / 0.45);
   }
   .field[aria-invalid="true"] {
     border-color: var(--color-danger);
@@ -287,9 +408,7 @@
     border-color: var(--color-mist);
   }
   .field-dark:focus-visible {
-    outline: none;
     border-color: var(--color-orange);
-    box-shadow: 0 0 0 3px rgb(255 134 27 / 0.35);
   }
   .field-dark[aria-invalid="true"] {
     border-color: var(--color-danger-dark);
@@ -325,20 +444,21 @@
     height: 2px;
     background: var(--color-orange);
   }
+  /* Tumme 24 px; själva reglaget är 44 px högt och fullbrett (träffyta). */
   .range::-webkit-slider-thumb {
     -webkit-appearance: none;
     appearance: none;
-    width: 1.25rem;
-    height: 1.25rem;
-    margin-top: calc(-0.625rem + 1px);
+    width: 1.5rem;
+    height: 1.5rem;
+    margin-top: calc(-0.75rem + 1px);
     border-radius: 999px;
     background: var(--color-midnight);
     border: 2px solid var(--color-orange);
     transition: transform 150ms;
   }
   .range::-moz-range-thumb {
-    width: 1rem;
-    height: 1rem;
+    width: 1.25rem;
+    height: 1.25rem;
     border-radius: 999px;
     background: var(--color-midnight);
     border: 2px solid var(--color-orange);
@@ -346,14 +466,20 @@
   .range:hover::-webkit-slider-thumb {
     transform: scale(1.15);
   }
+  /* Fokus ritas på tummen: samma tvåfärgade ring som övriga kontroller. */
   .range:focus-visible {
     outline: none;
+    box-shadow: none;
   }
   .range:focus-visible::-webkit-slider-thumb {
-    box-shadow: 0 0 0 4px rgb(255 134 27 / 0.45);
+    box-shadow:
+      0 0 0 2px var(--color-midnight),
+      0 0 0 4px var(--color-orange);
   }
   .range:focus-visible::-moz-range-thumb {
-    box-shadow: 0 0 0 4px rgb(255 134 27 / 0.45);
+    box-shadow:
+      0 0 0 2px var(--color-midnight),
+      0 0 0 4px var(--color-orange);
   }
 
   /* Dragspel (FAQ) med inbyggd <details> */

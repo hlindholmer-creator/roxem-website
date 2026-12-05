@@ -28,14 +28,14 @@ export function CapacityAllocation() {
             {power.map((p) => (
               <div
                 key={p.label}
-                className={`flex items-center overflow-hidden px-2 text-xs font-medium whitespace-nowrap sm:px-3 sm:text-sm ${p.cls}`}
+                className={`flex items-center overflow-hidden px-2 text-caption font-medium whitespace-nowrap sm:px-3 sm:text-small ${p.cls}`}
                 style={{ width: `${p.share}%` }}
               >
                 <span className="truncate">{p.share >= 30 ? p.label : ""}</span>
               </div>
             ))}
           </div>
-          <div className="mt-2 flex text-xs text-ink-2">
+          <div className="type-caption mt-2 flex text-ink-2">
             {power.map((p) => (
               <span key={p.label} style={{ width: `${p.share}%` }} className="tabular truncate pr-2">
                 {p.share} %{p.share < 30 ? ` ${p.label.toLowerCase()}` : ""}
@@ -48,14 +48,14 @@ export function CapacityAllocation() {
             {soc.map((s) => (
               <div
                 key={s.label}
-                className={`flex items-center justify-center text-xs font-medium text-ink sm:text-sm ${s.cls}`}
+                className={`flex items-center justify-center text-caption font-medium text-ink sm:text-small ${s.cls}`}
                 style={{ width: `${s.share}%` }}
               >
                 {s.share >= 30 ? s.label : ""}
               </div>
             ))}
           </div>
-          <div className="tabular relative mt-2 h-4 text-xs text-ink-2">
+          <div className="type-caption tabular relative mt-2 h-4 text-ink-2">
             <span className="absolute left-0">0 %</span>
             <span className="absolute left-[10%] -translate-x-1/2">10 %</span>
             <span className="absolute left-[90%] -translate-x-1/2">90 %</span>
@@ -63,7 +63,7 @@ export function CapacityAllocation() {
           </div>
         </div>
       </div>
-      <figcaption className="mt-6 text-sm text-ink-2">
+      <figcaption className="type-small mt-6 text-ink-2">
         Exempel. Fördelningen bestäms individuellt för varje lager utifrån din
         verksamhet, batteritillverkarens villkor och marknadens krav.
       </figcaption>

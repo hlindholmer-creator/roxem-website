@@ -7,9 +7,9 @@ export function TableOfContents({ items }: { items: { id: string; label: string 
           <li key={item.id}>
             <a
               href={`#${item.id}`}
-              className="-ml-px flex gap-3 border-l border-transparent py-1.5 pl-4 text-[0.9375rem] text-ink-2 transition-colors hover:border-orange-ink hover:text-ink"
+              className="type-small -ml-px flex items-baseline gap-3 border-l border-transparent py-1.5 pl-4 text-ink-2 transition-colors hover:border-orange-ink hover:text-ink"
             >
-              <span className="tabular font-mono text-xs leading-6 text-orange-ink" aria-hidden="true">
+              <span className="type-data-sm text-orange-ink" aria-hidden="true">
                 {String(i + 1).padStart(2, "0")}
               </span>
               {item.label}

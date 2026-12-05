@@ -42,7 +42,7 @@ export function OpportunitySection() {
               <span className="text-[clamp(5rem,4rem+5vw,8.5rem)] leading-[0.85]">50</span>
               <span className="text-3xl tracking-tight text-orange-ink">Hz</span>
             </p>
-            <p className="type-small mt-5 max-w-[30rem] text-ink-2">
+            <p className="type-body mt-5 max-w-[30rem] text-ink-2">
               När förbrukning och produktion är i balans ligger frekvensen på 50 Hz.
               Sjunker eller stiger den behövs resurser som snabbt kan justera sin
               effekt – precis det ett batteri är bra på.
@@ -54,7 +54,7 @@ export function OpportunitySection() {
         </div>
 
         <div className="mt-20 border-t border-line pt-12 lg:mt-24">
-          <h3 className="type-label mb-8 text-ink-2">Så hänger det ihop</h3>
+          <h3 className="type-heading-xs mb-8 text-ink">Så hänger det ihop</h3>
           <EnergyFlowDiagram />
         </div>
       </div>

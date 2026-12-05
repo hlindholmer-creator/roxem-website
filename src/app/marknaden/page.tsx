@@ -53,11 +53,11 @@ export default function MarketPage() {
 
       <div className="bg-card">
         <div className="container-site grid gap-12 py-16 lg:grid-cols-12 lg:gap-10 lg:py-24">
-          <aside className="lg:col-span-3">
+          <aside className="min-w-0 lg:col-span-3">
             <TableOfContents items={toc} />
           </aside>
 
-          <article className="lg:col-span-8 lg:col-start-5">
+          <article className="min-w-0 lg:col-span-8 lg:col-start-5">
             <ArticleSection id="balans" index="01" title="Varför balansen är viktig">
               <p>
                 El kan inte lagras i själva nätet. I varje ögonblick måste lika mycket
@@ -114,7 +114,7 @@ export default function MarketPage() {
                 aria-labelledby="reserv-tabell"
                 tabIndex={0}
               >
-                <table className="w-full min-w-[44rem] border-collapse text-left text-[0.9375rem]">
+                <table className="type-small w-full min-w-[44rem] border-collapse text-left">
                   <caption id="reserv-tabell" className="sr-only">
                     Tekniska krav för Svenska kraftnäts reserver, november 2026
                   </caption>
@@ -131,8 +131,8 @@ export default function MarketPage() {
                     {reserveMarkets.map((m) => (
                       <tr key={m.id} className="border-b border-line last:border-0 align-top">
                         <th scope="row" className="px-4 py-4 font-normal">
-                          <span className="block font-mono font-medium text-ink">{m.short}</span>
-                          <span className="mt-1 block text-sm text-ink-2">{m.name}</span>
+                          <span className="type-data block text-ink">{m.short}</span>
+                          <span className="type-small mt-1 block text-ink-2">{m.name}</span>
                         </th>
                         <td className="px-4 py-4 text-ink-2">{directionLabel[m.direction]}</td>
                         <td className="tabular px-4 py-4 whitespace-nowrap text-ink">
@@ -145,7 +145,7 @@ export default function MarketPage() {
                   </tbody>
                 </table>
               </div>
-              <p className="mt-3 text-sm text-ink-2">
+              <p className="type-small mt-3 text-ink-2">
                 Källa:{" "}
                 <a href={SVK_SOURCE.url} className="text-orange-ink underline underline-offset-2" target="_blank" rel="noopener noreferrer">
                   {SVK_SOURCE.title}
@@ -160,7 +160,7 @@ export default function MarketPage() {
               <ul className="space-y-8">
                 {reserveMarkets.map((m) => (
                   <li key={m.id} className="grid gap-2 sm:grid-cols-[7rem_1fr]">
-                    <span className="font-mono font-medium text-orange-ink">{m.short}</span>
+                    <span className="type-data text-orange-ink">{m.short}</span>
                     <p className="text-ink-2">{m.plain}</p>
                   </li>
                 ))}
@@ -250,7 +250,7 @@ export default function MarketPage() {
               <p className="type-label text-orange-ink" aria-hidden="true">
                 09
               </p>
-              <h2 id="kallor-rubrik" className="type-h2 mt-3 text-ink">
+              <h2 id="kallor-rubrik" className="type-heading-sm mt-3 text-ink">
                 Källor
               </h2>
               <ul className="mt-7 space-y-3">
@@ -263,7 +263,7 @@ export default function MarketPage() {
                   </li>
                 ))}
               </ul>
-              <p className="mt-6 text-sm text-ink-2">
+              <p className="type-small mt-6 text-ink-2">
                 Uppgifterna kontrollerades mot Svenska kraftnät i december 2026.
                 Kraven uppdateras regelbundet.
               </p>

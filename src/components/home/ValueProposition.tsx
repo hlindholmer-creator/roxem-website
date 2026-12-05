@@ -33,10 +33,10 @@ export function ValueProposition() {
             <ul className="mt-6 divide-y divide-line">
               {yours.map((item, i) => (
                 <li key={item} className="flex items-baseline gap-5 py-4">
-                  <span className="tabular font-mono text-xs text-ink-2" aria-hidden="true">
+                  <span className="type-data-sm text-ink-2" aria-hidden="true">
                     {String(i + 1).padStart(2, "0")}
                   </span>
-                  <span className="text-xl tracking-tight text-ink">{item}</span>
+                  <span className="type-body-lg text-ink">{item}</span>
                 </li>
               ))}
             </ul>
@@ -48,10 +48,10 @@ export function ValueProposition() {
             <ul className="mt-6 divide-y divide-line-dark">
               {ours.map((item, i) => (
                 <li key={item} className="flex items-baseline gap-5 py-4">
-                  <span className="tabular font-mono text-xs text-mist" aria-hidden="true">
+                  <span className="type-data-sm text-mist" aria-hidden="true">
                     {String(i + 1).padStart(2, "0")}
                   </span>
-                  <span className="text-xl tracking-tight">{item}</span>
+                  <span className="type-body-lg">{item}</span>
                 </li>
               ))}
             </ul>

@@ -28,9 +28,9 @@ export function CredibilitySection() {
             {verifiedMetrics.map((m) => (
               <div key={m.id}>
                 <dt className="sr-only">{m.label}</dt>
-                <dd className="tabular text-6xl font-semibold tracking-tight text-ink">
+                <dd className="type-data-display text-ink">
                   {m.value}
-                  {m.unit ? <span className="ml-1 text-2xl text-orange-ink">{m.unit}</span> : null}
+                  {m.unit ? <span className="type-data-unit ml-1 text-orange-ink">{m.unit}</span> : null}
                 </dd>
                 <dd className="mt-2 text-ink-2">{m.label}</dd>
               </div>
@@ -43,9 +43,9 @@ export function CredibilitySection() {
             {team.map((p) => (
               <div key={p.name} className="reveal">
                 <dt className="sr-only">{p.name}</dt>
-                <dd className="tabular text-[clamp(3.5rem,3rem+2vw,5rem)] leading-none font-semibold tracking-[-0.04em] text-ink">
+                <dd className="type-data-display text-ink">
                   {p.experienceYears}
-                  <span className="ml-2 text-2xl font-medium tracking-tight text-orange-ink">år</span>
+                  <span className="type-data-unit ml-2 text-orange-ink">år</span>
                 </dd>
                 <dd className="mt-3 text-ink-2">
                   {p.experienceArea} – <span className="text-ink">{p.name}</span>
@@ -57,11 +57,11 @@ export function CredibilitySection() {
           <ul className="divide-y divide-line border-y border-line lg:col-span-6 lg:col-start-7">
             {strengths.map((s, i) => (
               <li key={s.title} className="reveal grid gap-2 py-7 sm:grid-cols-[3rem_1fr]">
-                <span className="tabular font-mono text-xs text-orange-ink" aria-hidden="true">
+                <span className="type-data-sm text-orange-ink" aria-hidden="true">
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <div>
-                  <h3 className="type-h3 text-ink">{s.title}</h3>
+                  <h3 className="type-heading-xs text-ink">{s.title}</h3>
                   <p className="mt-2 text-ink-2">{s.text}</p>
                 </div>
               </li>
@@ -73,12 +73,12 @@ export function CredibilitySection() {
           <div className="mt-16 space-y-10">
             {publishedCases.map((c) => (
               <article key={c.customer} className="border-l-2 border-orange pl-6">
-                <h3 className="type-h3 text-ink">{c.customer}</h3>
+                <h3 className="type-heading-xs text-ink">{c.customer}</h3>
                 <p className="mt-2 text-ink-2">{c.summary}</p>
                 {c.quote ? (
-                  <blockquote className="mt-4 text-xl tracking-tight text-ink">
+                  <blockquote className="type-lead mt-4 text-ink">
                     ”{c.quote.text}”
-                    <footer className="mt-2 text-sm text-ink-2">
+                    <footer className="type-small mt-2 text-ink-2">
                       {c.quote.author}, {c.quote.role}
                     </footer>
                   </blockquote>

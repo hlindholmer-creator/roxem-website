@@ -1,3 +1,4 @@
+import { IconPlus } from "@/components/ui/icons";
 import { faq } from "@/content/faq";
 
 /**
@@ -11,16 +12,14 @@ export function FAQAccordion() {
       {faq.map((item) => (
         <details key={item.id} id={`fraga-${item.id}`} className="faq-item group border-b border-line">
           <summary className="flex min-h-16 items-start justify-between gap-6 py-5 text-left">
-            <h3 className="text-lg font-medium tracking-tight text-ink group-hover:text-orange-ink sm:text-xl">
+            <h3 className="type-heading-xs text-ink group-hover:text-orange-ink">
               {item.question}
             </h3>
             <span
               aria-hidden="true"
-              className="faq-icon mt-1 grid h-7 w-7 shrink-0 place-items-center border border-line-strong text-ink"
+              className="faq-icon grid h-8 w-8 shrink-0 place-items-center border border-field text-ink"
             >
-              <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none">
-                <path d="M8 2v12M2 8h12" stroke="currentColor" strokeWidth="1.5" />
-              </svg>
+              <IconPlus />
             </span>
           </summary>
           <div className="max-w-[44rem] space-y-3 pb-7 text-ink-2">

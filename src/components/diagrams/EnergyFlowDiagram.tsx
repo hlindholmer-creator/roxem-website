@@ -1,12 +1,18 @@
-import type { ComponentType, SVGProps } from "react";
-import { IconBattery, IconGrid, IconRevenue, IconRoxem } from "@/components/ui/icons";
+import {
+  FeatureIcon,
+  IconBattery,
+  IconGrid,
+  IconRevenue,
+  IconRoxem,
+  type IconComponent,
+} from "@/components/ui/icons";
 
 type Node = {
   index: string;
   title: string;
   lines: [string, string];
   text: string;
-  Icon: ComponentType<SVGProps<SVGSVGElement>>;
+  Icon: IconComponent;
   highlight?: boolean;
 };
 
@@ -48,6 +54,10 @@ const NODE_W = 250;
 const GAP = 66;
 const NODE_H = 172;
 const TOP = 30;
+/* Etiketter i SVG:n ritas i viewBox-enheter. Diagrammet visas från 1280 px, där
+   skalan är minst 0,988, så 12,2 enheter blir minst 12 px. (Steg 5 ser över
+   geometrin; under 1280 px används den vertikala listan.) */
+const LABEL = 12.2;
 
 export function EnergyFlowDiagram() {
   return (
@@ -55,7 +65,7 @@ export function EnergyFlowDiagram() {
       {/* Skrivbord: sammanhängande diagram */}
       <svg
         viewBox={`0 0 ${4 * NODE_W + 3 * GAP} ${NODE_H + TOP + 52}`}
-        className="hidden w-full lg:block"
+        className="hidden w-full xl:block"
         role="img"
         aria-label="Flöde: ditt batterilager erbjuder kapacitet, Roxem lägger bud och styr leveransen mot elsystemets marknader, och ersättningen går tillbaka till dig som intäkt med rapportering."
       >
@@ -74,7 +84,7 @@ export function EnergyFlowDiagram() {
                 x="20"
                 y="30"
                 fontFamily="var(--font-geist-mono), monospace"
-                fontSize="12"
+                fontSize={LABEL}
                 letterSpacing="1"
                 fill={n.highlight ? "#ff861b" : "#9c4708"}
               >
@@ -83,8 +93,7 @@ export function EnergyFlowDiagram() {
               <n.Icon
                 x={NODE_W - 44}
                 y={14}
-                width={26}
-                height={26}
+                size={26}
                 color={n.highlight ? "#ff861b" : "#12251d"}
               />
               <text
@@ -119,8 +128,8 @@ export function EnergyFlowDiagram() {
                 x={(x1 + x2) / 2}
                 y={y - 12}
                 textAnchor="middle"
-                fontFamily="var(--font-geist-mono), monospace"
-                fontSize="11"
+                fontFamily="var(--font-inter), sans-serif"
+                fontSize={LABEL}
                 fill="#4a5a52"
               >
                 {label}
@@ -148,7 +157,7 @@ export function EnergyFlowDiagram() {
           y={TOP + NODE_H + 46}
           textAnchor="middle"
           fontFamily="var(--font-geist-mono), monospace"
-          fontSize="11"
+          fontSize={LABEL}
           fill="#4a5a52"
         >
           Du behåller ägandet och bestämmer ramarna för hur batteriet får användas
@@ -156,26 +165,23 @@ export function EnergyFlowDiagram() {
       </svg>
 
       {/* Mobil och surfplatta: vertikal sekvens */}
-      <ol className="relative space-y-0 lg:hidden">
+      <ol className="relative space-y-0 xl:hidden">
         {nodes.map((n, i) => (
           <li key={n.index} className="relative pl-14">
             {i < nodes.length - 1 ? (
-              <span aria-hidden="true" className="absolute top-12 bottom-0 left-[1.1875rem] w-px bg-orange-ink/50" />
+              <span aria-hidden="true" className="absolute top-10 bottom-0 left-5 w-px bg-orange-ink/50" />
             ) : null}
-            <span
-              aria-hidden="true"
-              className={`absolute top-0 left-0 grid h-10 w-10 place-items-center border ${
-                n.highlight ? "border-orange bg-midnight text-orange" : "border-line-strong bg-card text-ink"
-              }`}
-            >
-              <n.Icon className="h-5 w-5" />
-            </span>
+            <FeatureIcon
+              icon={n.Icon}
+              tone={n.highlight ? "accent" : "light"}
+              className="absolute top-0 left-0"
+            />
             <div className={i < nodes.length - 1 ? "pb-9" : ""}>
               <p className="type-label text-orange-ink">{n.index}</p>
-              <h3 className="type-h3 mt-1 text-ink">{n.title}</h3>
+              <h3 className="type-heading-xs mt-1 text-ink">{n.title}</h3>
               <p className="type-small mt-1.5 text-ink-2">{n.text}</p>
               {i < connectors.length ? (
-                <p className="mt-4 font-mono text-xs text-ink-2" aria-hidden="true">
+                <p className="type-data-sm mt-4 text-ink-2" aria-hidden="true">
                   ↓ {connectors[i]}
                 </p>
               ) : null}

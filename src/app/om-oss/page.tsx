@@ -80,7 +80,7 @@ export default function AboutPage() {
                 className={`py-8 md:px-8 md:first:pl-0 md:last:pr-0 ${i > 0 ? "border-t border-line md:border-t-0 md:border-l" : ""}`}
               >
                 <p className="type-label tabular text-orange-ink">{String(i + 1).padStart(2, "0")}</p>
-                <h3 className="type-h3 mt-3 text-ink">{p.title}</h3>
+                <h3 className="type-heading-xs mt-3 text-ink">{p.title}</h3>
                 <p className="mt-3 text-ink-2">{p.text}</p>
               </li>
             ))}

@@ -29,14 +29,14 @@ export function Hero() {
             din verksamhet.
           </p>
           <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
-            <ButtonLink href="/#berakna" size="lg" arrow>
+            <ButtonLink href="/#berakna" arrow>
               Räkna på ditt batterilager
             </ButtonLink>
-            <ButtonLink href="/#sa-fungerar-det" variant="secondary-dark" size="lg">
+            <ButtonLink href="/#sa-fungerar-det" variant="secondary-dark">
               Så fungerar det
             </ButtonLink>
           </div>
-          <ul className="mt-12 flex flex-wrap gap-x-6 gap-y-2 border-t border-line-dark pt-6 text-[0.9375rem] text-mist">
+          <ul className="mt-12 flex flex-wrap gap-x-6 gap-y-2 border-t border-line-dark pt-6 type-small text-mist">
             {trust.map((t) => (
               <li key={t} className="flex items-center gap-2.5">
                 <span aria-hidden="true" className="h-1.5 w-1.5 bg-orange" />

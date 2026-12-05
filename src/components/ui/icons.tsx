@@ -1,25 +1,88 @@
-import type { SVGProps } from "react";
+import type { ComponentType, SVGProps } from "react";
 
 /**
- * Egna linjeikoner, 24×24, 1,5 px linje. Ritade för att hänga ihop med
- * pulslinjen i logotypen – inga generiska ikonbibliotek.
+ * Egna linjeikoner, ritade på 24×24 för att hänga ihop med pulslinjen i
+ * logotypen – inga generiska ikonbibliotek.
+ *
+ * Storlekar (prop `size`):
+ *  - "interface" 16 px: knappar, listmarkörer, FAQ-växlar, kontaktuppgifter
+ *  - "feature"   20 px: symbol i en 40 × 40 px ruta (se FeatureIcon)
+ *  - ett tal i px för diagram med egen geometri
+ * Linjen räknas om så att den alltid ritas ca 1,25 px bred, oavsett storlek.
  */
-type IconProps = SVGProps<SVGSVGElement>;
+export type IconSize = "interface" | "feature" | number;
+const ICON_PX = { interface: 16, feature: 20 } as const;
+const STROKE_PX = 1.25;
 
-function Svg({ children, ...props }: IconProps) {
+export type IconProps = Omit<SVGProps<SVGSVGElement>, "width" | "height"> & {
+  size?: IconSize;
+};
+export type IconComponent = ComponentType<IconProps>;
+
+function Svg({ children, size = "interface", className = "", ...props }: IconProps) {
+  const px = typeof size === "number" ? size : ICON_PX[size];
   return (
     <svg
+      width={px}
+      height={px}
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth={1.5}
+      strokeWidth={(STROKE_PX * 24) / px}
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
+      focusable="false"
+      className={`shrink-0 ${className}`}
       {...props}
     >
       {children}
     </svg>
+  );
+}
+
+/**
+ * 40 × 40 px ruta med en 20 px symbol. `tone` styr färgen och används bara
+ * när den bär betydelse: "accent" för Roxems egen roll, "success" för kvittens.
+ */
+export function FeatureIcon({
+  icon: Icon,
+  tone = "light",
+  className = "",
+}: {
+  icon: IconComponent;
+  tone?: "light" | "dark" | "accent" | "success";
+  className?: string;
+}) {
+  const tones = {
+    light: "border-ink bg-card text-ink",
+    dark: "border-line-dark-2 bg-midnight text-snow",
+    accent: "border-orange bg-midnight text-orange",
+    success: "border-success bg-success text-white",
+  } as const;
+  return (
+    <span
+      aria-hidden="true"
+      className={`grid h-10 w-10 shrink-0 place-items-center border ${tones[tone]} ${className}`}
+    >
+      <Icon size="feature" />
+    </span>
+  );
+}
+
+export function IconArrowRight(p: IconProps) {
+  return (
+    <Svg {...p}>
+      <path d="M4 12h15M14 7l5 5-5 5" />
+    </Svg>
+  );
+}
+
+export function IconChevronDown(p: IconProps) {
+  return (
+    <Svg {...p}>
+      <path d="M6 9.5l6 6 6-6" />
+    </Svg>
   );
 }
 

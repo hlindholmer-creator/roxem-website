@@ -1,5 +1,5 @@
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { processIcons } from "@/components/ui/icons";
+import { FeatureIcon, processIcons } from "@/components/ui/icons";
 import { processSteps } from "@/content/process";
 
 export function ProcessSteps() {
@@ -28,34 +28,27 @@ export function ProcessSteps() {
           {/* Horisontell förbindelselinje på skrivbord */}
           <span
             aria-hidden="true"
-            className="draw-x absolute top-6 right-0 left-0 hidden h-px bg-line-strong lg:block"
+            className="draw-x absolute top-5 right-0 left-0 hidden h-px bg-line-strong lg:block"
           />
           {processSteps.map((step, i) => {
             const Icon = processIcons[step.icon];
             const last = i === processSteps.length - 1;
             return (
-              <li key={step.number} className="reveal relative pl-20 lg:pl-0">
+              <li key={step.number} className="reveal relative pl-18 lg:pl-0">
                 {/* Vertikal linje på mobil */}
                 {!last ? (
                   <span
                     aria-hidden="true"
-                    className="absolute top-12 bottom-0 left-6 w-px bg-line-strong lg:hidden"
+                    className="absolute top-10 bottom-0 left-5 w-px bg-line-strong lg:hidden"
                   />
                 ) : null}
-                <span
-                  aria-hidden="true"
-                  className={`absolute top-0 left-0 z-10 grid h-12 w-12 place-items-center border bg-card lg:relative ${
-                    last ? "border-orange text-orange-ink" : "border-ink text-ink"
-                  }`}
-                >
-                  <Icon className="h-6 w-6" />
-                </span>
+                <FeatureIcon icon={Icon} className="absolute top-0 left-0 z-10 lg:relative" />
                 <div className={`${last ? "" : "pb-12"} lg:pb-0 lg:pt-8`}>
                   <p className="type-label tabular text-orange-ink">
                     {step.number}
                     <span className="sr-only"> av 04</span>
                   </p>
-                  <h3 className="type-h3 mt-2 text-ink">{step.title}</h3>
+                  <h3 className="type-heading-xs mt-2 text-ink">{step.title}</h3>
                   <p className="mt-3 text-ink-2 lg:pr-4">{step.text}</p>
                 </div>
               </li>

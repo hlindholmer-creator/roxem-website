@@ -17,7 +17,7 @@ export function ArticleSection({
       <p className="type-label tabular text-orange-ink" aria-hidden="true">
         {index}
       </p>
-      <h2 id={`${id}-rubrik`} className="type-h2 mt-3 max-w-[24ch] text-ink">
+      <h2 id={`${id}-rubrik`} className="type-heading-sm mt-3 max-w-[30ch] text-ink">
         {title}
       </h2>
       <div className="prose-roxem mt-7 max-w-[40rem] text-ink-2">{children}</div>
@@ -37,8 +37,8 @@ export function InlineCTA({
   return (
     <aside className="on-dark my-6 grid gap-6 bg-midnight p-7 text-snow sm:p-9 md:grid-cols-[1fr_auto] md:items-center">
       <div>
-        <p className="type-h3">{title}</p>
-        <p className="mt-2 text-[0.9375rem] text-mist">{text}</p>
+        <p className="type-heading-xs">{title}</p>
+        <p className="type-small mt-2 text-mist">{text}</p>
       </div>
       <div className="flex flex-col gap-3 sm:flex-row">{children}</div>
     </aside>

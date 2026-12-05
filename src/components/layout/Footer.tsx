@@ -12,7 +12,7 @@ export function Footer() {
         <div className="grid gap-12 border-b border-line-dark py-16 md:grid-cols-12 md:gap-8 lg:py-20">
           <div className="md:col-span-12 lg:col-span-4">
             <Logo />
-            <p className="mt-6 max-w-sm text-[0.9375rem] leading-relaxed">
+            <p className="type-small mt-6 max-w-sm">
               {company.description}
             </p>
           </div>
@@ -23,8 +23,8 @@ export function Footer() {
               aria-label={group.title}
               className="md:col-span-4 lg:col-span-2"
             >
-              <h2 className="type-label text-mist-2">{group.title}</h2>
-              <ul className="mt-5 space-y-3 text-[0.9375rem]">
+              <h2 className="type-small font-medium text-snow">{group.title}</h2>
+              <ul className="type-small mt-4 space-y-3">
                 {group.items.map((item) => (
                   <li key={item.href}>
                     <Link href={item.href} className="transition-colors hover:text-snow">
@@ -37,8 +37,8 @@ export function Footer() {
           ))}
 
           <div className="md:col-span-4 lg:col-span-4">
-            <h2 className="type-label text-mist-2">Kontakt</h2>
-            <address className="mt-5 space-y-3 text-[0.9375rem] not-italic">
+            <h2 className="type-small font-medium text-snow">Kontakt</h2>
+            <address className="type-small mt-4 space-y-3 not-italic">
               <p>
                 <a
                   href={`mailto:${company.email}`}
@@ -66,19 +66,19 @@ export function Footer() {
             </address>
 
             <div className="mt-8 border-t border-line-dark pt-6">
-              <p className="text-[0.9375rem] text-mist-2">Befintlig kund?</p>
+              <p className="type-small text-mist-2">Befintlig kund?</p>
               <a
                 href={company.customerPortalUrl}
-                className="mt-2 inline-flex items-center gap-2 text-[0.9375rem] text-snow transition-colors hover:text-orange"
+                className="type-small mt-2 inline-flex items-center gap-2 text-snow transition-colors hover:text-orange"
               >
-                <IconLock className="h-4 w-4" />
+                <IconLock />
                 Logga in på kundsidan
               </a>
             </div>
           </div>
         </div>
 
-        <div className="flex flex-col gap-4 py-8 text-sm text-mist-2 md:flex-row md:items-center md:justify-between">
+        <div className="type-small flex flex-col gap-4 py-8 text-mist-2 md:flex-row md:items-center md:justify-between">
           <p className="tabular">
             © {year} {company.legalName ?? company.brandName}
             {company.orgNumber ? ` · Org.nr ${company.orgNumber}` : ""}
@@ -98,7 +98,7 @@ export function Footer() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 transition-colors hover:text-snow"
                 >
-                  <IconLinkedIn className="h-4 w-4" />
+                  <IconLinkedIn />
                   LinkedIn
                   <span className="sr-only"> (öppnas i nytt fönster)</span>
                 </a>

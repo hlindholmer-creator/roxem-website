@@ -18,7 +18,7 @@ export function Eyebrow({
   return (
     <p className={`type-label flex items-center gap-3 ${color}`}>
       {index ? (
-        <span className="tabular opacity-80" aria-hidden="true">
+        <span className="tabular" aria-hidden="true">
           {index}
         </span>
       ) : null}
@@ -58,12 +58,12 @@ export function SectionHeading({
       ) : null}
       <Tag
         id={id}
-        className={`${Tag === "h1" ? "type-h1" : "type-h2"} ${titleColor} ${eyebrow ? "mt-5" : ""}`}
+        className={`type-heading-lg ${titleColor} ${eyebrow ? "mt-eyebrow-heading" : ""}`}
       >
         {title}
       </Tag>
       {lead ? (
-        <div className={`type-lead mt-6 max-w-[38rem] ${leadColor}`}>{lead}</div>
+        <div className={`type-lead mt-heading-intro max-w-[38rem] ${leadColor}`}>{lead}</div>
       ) : null}
     </div>
   );

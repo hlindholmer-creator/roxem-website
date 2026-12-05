@@ -15,7 +15,7 @@ export function NavLinks() {
             <Link
               href={item.href}
               aria-current={active ? "page" : undefined}
-              className={`on-dark relative inline-flex h-10 items-center rounded-[4px] px-3.5 text-[0.9375rem] transition-colors duration-150 hover:text-snow ${
+              className={`on-dark type-small relative inline-flex h-10 items-center rounded-[4px] px-3.5 transition-colors duration-150 hover:text-snow ${
                 active ? "text-snow" : "text-mist"
               }`}
             >

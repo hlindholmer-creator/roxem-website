@@ -7,7 +7,7 @@ export default function NotFound() {
       <div className="container-site flex min-h-[70vh] flex-col justify-center py-24">
         <PulseMark className="h-6 w-12 text-orange" />
         <p className="type-label mt-8 text-mist">Fel 404</p>
-        <h1 className="type-h1 mt-4 max-w-[18ch]">Sidan kunde inte hittas.</h1>
+        <h1 className="type-heading-lg mt-4 max-w-[18ch]">Sidan kunde inte hittas.</h1>
         <p className="type-lead mt-6 max-w-[32rem] text-mist">
           Länken kan vara gammal eller felstavad. Gå till startsidan eller kontakta oss
           om du letar efter något särskilt.

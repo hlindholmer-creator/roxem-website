@@ -54,9 +54,9 @@ export function FrequencyVisualization() {
           type="button"
           onClick={() => setPaused((p) => !p)}
           aria-pressed={paused}
-          className="on-dark -mr-2 inline-flex h-9 items-center gap-2 rounded-[4px] px-2 text-xs text-mist transition-colors hover:text-snow motion-reduce:hidden"
+          className="hit-area type-caption -mr-2 inline-flex h-9 items-center gap-2 rounded-[4px] px-2 text-mist transition-colors hover:text-snow motion-reduce:hidden"
         >
-          {paused ? <IconPlay className="h-4 w-4" /> : <IconPause className="h-4 w-4" />}
+          {paused ? <IconPlay /> : <IconPause />}
           <span>{paused ? "Spela upp" : "Pausa"}</span>
           <span className="sr-only"> animationen</span>
         </button>
@@ -69,13 +69,13 @@ export function FrequencyVisualization() {
       >
         {/* Frekvens */}
         <div className="flex items-baseline justify-between">
-          <p className="text-[0.8125rem] text-snow">Frekvens</p>
+          <p className="type-small text-snow">Frekvens</p>
           <p className="type-label tabular text-orange">
-            f<sub className="text-[0.65em]">0</sub> = 50,00 Hz
+            f<sub className="text-[1em] leading-none">0</sub> = 50,00 Hz
           </p>
         </div>
         <div className="mt-3 grid grid-cols-[3.25rem_1fr] gap-3">
-          <div className="tabular relative font-mono text-[0.6875rem] text-mist" aria-hidden="true">
+          <div className="type-data-sm relative text-mist" aria-hidden="true">
             <span className="absolute top-[10%] -translate-y-1/2">50,1</span>
             <span className="absolute top-1/2 -translate-y-1/2 text-snow">50,0</span>
             <span className="absolute top-[90%] -translate-y-1/2">49,9</span>
@@ -100,11 +100,11 @@ export function FrequencyVisualization() {
 
         {/* Batterirespons */}
         <div className="mt-6 flex items-baseline justify-between border-t border-line-dark pt-4">
-          <p className="text-[0.8125rem] text-snow">Batteriets respons</p>
+          <p className="type-small text-snow">Batteriets respons</p>
           <p className="type-label text-mist">Effekt</p>
         </div>
         <div className="mt-3 grid grid-cols-[3.25rem_1fr] gap-3">
-          <div className="flex flex-col justify-between font-mono text-[0.625rem] leading-tight text-mist" aria-hidden="true">
+          <div className="type-data-sm flex flex-col justify-between leading-tight text-mist" aria-hidden="true">
             <span>Urladd.</span>
             <span>Laddn.</span>
           </div>
@@ -126,7 +126,7 @@ export function FrequencyVisualization() {
 
       <figcaption
         id="freq-caption"
-        className="border-t border-line-dark px-5 py-3 text-xs leading-relaxed text-mist"
+        className="type-caption border-t border-line-dark px-5 py-3 text-mist"
       >
         Principskiss – inte realtidsdata. När frekvensen avviker från 50 Hz kan ett
         batteri svara på bråkdelen av en sekund.

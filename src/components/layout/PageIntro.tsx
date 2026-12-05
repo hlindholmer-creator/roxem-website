@@ -27,7 +27,7 @@ export function PageIntro({
       />
       <div className="container-site pt-10 pb-16 sm:pt-12 lg:pb-24">
         <nav aria-label="Brödsmulor">
-          <ol className="flex items-center gap-2 text-sm text-mist">
+          <ol className="type-small flex items-center gap-2 text-mist">
             <li>
               <Link href="/" className="hover:text-snow">
                 Startsida
@@ -42,7 +42,7 @@ export function PageIntro({
         <div className="mt-12 grid gap-8 lg:mt-16 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-8">
             <Eyebrow tone="dark">{eyebrow}</Eyebrow>
-            <h1 className="type-h1 mt-5 max-w-[20ch]">{title}</h1>
+            <h1 className="type-heading-lg mt-eyebrow-heading max-w-[20ch]">{title}</h1>
           </div>
           {lead ? <div className="type-lead text-mist lg:col-span-4">{lead}</div> : null}
         </div>

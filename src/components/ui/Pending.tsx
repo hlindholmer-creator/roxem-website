@@ -20,12 +20,12 @@ export function Pending({
   return (
     <div
       role="note"
-      className="my-2 rounded-[3px] border border-dashed border-orange-ink/70 bg-orange-wash px-3 py-2 font-mono text-xs leading-relaxed text-orange-ink"
+      className="my-2 rounded-[3px] border border-dashed border-orange-ink/70 bg-orange-wash px-3 py-2 type-data-sm text-orange-ink"
     >
       <strong className="font-semibold">BEKRÄFTAS AV ROXEM:</strong> {note}
       {fallback ? (
-        <div className="mt-2 border-t border-orange-ink/30 pt-2 font-sans text-sm text-ink-2">
-          <span className="font-mono text-xs text-orange-ink">Visas i produktion:</span>
+        <div className="mt-2 border-t border-orange-ink/30 pt-2 font-sans type-small text-ink-2">
+          <span className="type-data-sm text-orange-ink">Visas i produktion:</span>
           {fallback}
         </div>
       ) : null}

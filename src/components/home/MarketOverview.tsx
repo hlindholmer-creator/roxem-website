@@ -51,16 +51,16 @@ export function MarketOverview() {
         <dl className="mt-14 grid gap-x-10 gap-y-10 md:grid-cols-2 lg:grid-cols-4">
           {summary.map((s) => (
             <div key={s.term} className="border-t border-line-dark-2 pt-5">
-              <dt className="font-mono text-sm font-medium text-orange">{s.term}</dt>
-              <dd className="mt-3 text-[0.9375rem] leading-relaxed text-mist">{s.text}</dd>
-              <dd className="tabular mt-3 font-mono text-xs text-mist">
+              <dt className="type-data text-orange">{s.term}</dt>
+              <dd className="type-body mt-3 text-mist">{s.text}</dd>
+              <dd className="type-data-sm mt-3 text-mist">
                 Minsta bud {minBid(s.ids).toLocaleString("sv-SE")} MW
               </dd>
             </div>
           ))}
           <div className="border-t border-line-dark-2 pt-5">
-            <dt className="font-mono text-sm font-medium text-orange">Lokal flex och elpris</dt>
-            <dd className="mt-3 text-[0.9375rem] leading-relaxed text-mist">
+            <dt className="type-data text-orange">Lokal flex och elpris</dt>
+            <dd className="type-body mt-3 text-mist">
               {otherOpportunities[0].plain.split(".")[0]}. Därtill kan lagret
               optimeras mot elpriset och dina nätavgifter.
             </dd>
@@ -68,7 +68,7 @@ export function MarketOverview() {
         </dl>
 
         <div className="mt-14 flex flex-col gap-6 border-t border-line-dark pt-8 sm:flex-row sm:items-center sm:justify-between">
-          <p className="max-w-[40rem] text-[0.9375rem] text-mist">
+          <p className="type-body max-w-[40rem] text-mist">
             I utvärderingen kartlägger vi vilka marknader som är relevanta för just ditt
             lager – och hur mixen kan förändras när marknaderna utvecklas.
           </p>

@@ -56,11 +56,11 @@ export default function ServicePage() {
 
       <div className="bg-card">
         <div className="container-site grid gap-12 py-16 lg:grid-cols-12 lg:gap-10 lg:py-24">
-          <aside className="lg:col-span-3">
+          <aside className="min-w-0 lg:col-span-3">
             <TableOfContents items={toc} />
           </aside>
 
-          <article className="lg:col-span-8 lg:col-start-5">
+          <article className="min-w-0 lg:col-span-8 lg:col-start-5">
             <ArticleSection id="aktiv-forvaltning" index="01" title="Vad aktiv förvaltning innebär">
               <p>
                 Ett batterilager kan göra mer än att kapa effekttoppar eller lagra egen
@@ -188,10 +188,10 @@ export default function ServicePage() {
                 <p className="type-label text-orange-ink" aria-hidden="true">
                   09
                 </p>
-                <h2 id="kom-igang-rubrik" className="type-h2 mt-3 text-ink">
+                <h2 id="kom-igang-rubrik" className="type-heading-sm mt-3 text-ink">
                   Kom igång: vad vi behöver veta
                 </h2>
-                <p className="mt-7 max-w-[40rem] text-ink-2">
+                <p className="type-body-lg mt-7 max-w-[40rem] text-ink-2">
                   I utvärderingen går vi igenom fyra områden. Du behöver inte ha alla
                   svar innan vi hörs – mycket tar vi fram tillsammans.
                 </p>
@@ -201,8 +201,8 @@ export default function ServicePage() {
                       <p className="type-label tabular text-orange-ink">
                         {String(i + 1).padStart(2, "0")}
                       </p>
-                      <h3 className="type-h3 mt-2 text-ink">{o.title}</h3>
-                      <p className="mt-2 text-[0.9375rem] text-ink-2">{o.text}</p>
+                      <h3 className="type-heading-xs mt-2 text-ink">{o.title}</h3>
+                      <p className="type-body mt-2 text-ink-2">{o.text}</p>
                     </li>
                   ))}
                 </ol>

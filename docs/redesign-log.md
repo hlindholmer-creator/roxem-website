@@ -348,3 +348,302 @@ move, form delivery, phone number, booking URL and the revenue dataset for the c
   1. Commit or discard the uncommitted `globals.css` / `opengraph-image.tsx` / `README.md` changes before step 2?
   2. Allow local port binding in the sandbox so later steps can measure local builds?
   3. When can Roxem deliver portraits and installation photos? Step 6 depends on them.
+
+---
+
+## Step 2 — Design system foundations (2026-12-05)
+
+Starting point: commit `43fdbb8` (the uncommitted `globals.css` / OG / README changes noted in
+step 1 were committed as `1f0fb19` before this step, so they are part of the baseline here).
+
+### 2.1 Tooling: how this step was rendered and measured
+
+The sandbox still blocks local ports, headless Chrome and writing `.claude/launch.json`. To render
+the **local production build** (not the deployed site), this step adds
+`docs/tools/static-preview.py`: it takes `next build --webpack` output, inlines CSS, fonts and JS
+into each prerendered page, gzip-packs it into a small loader and shows it in a same-origin
+`srcdoc` iframe. The in-app browser opens `file:///…/out/preview/index.html` with **working
+hydration** (calculator, FAQ, menu, animation). Notes for later steps:
+
+- Reach the page via `document.getElementById('site').contentWindow`.
+- Screenshots can show the previous frame: nudge-scroll (wheel down 1, up 1) before capturing.
+- Viewport emulation is cleared whenever the pane width changes; set it again per batch.
+- Links between pages do not navigate; compare hrefs instead.
+- Late in this step the browser refused to open further local files (om-oss, integritetspolicy,
+  404); see 2.9.
+
+**Screenshots were not saved to `docs/step2/`**: the browser returns images to the agent only and
+the sandbox blocks copying them or running headless Chrome. `docs/step2/capture.sh` produces the
+1440/390 after-screenshots of the homepage, /tjansten and /marknaden outside the sandbox.
+
+### 2.2 Font direction: **B — keep Poppins, strictly limited to H1/H2**
+
+Both directions were rendered on the local build (hero and the cream section 01, 1440 px) by
+switching the heading family in place:
+
+- **A (Inter only):** Inter 600–650 with −0.035em tracking. Clean, but the hero headline turns
+  into a generic SaaS headline; it loses the rounded, geometric character that sets Roxem apart.
+  The existing Inter file only has the `wght` axis (no `opsz`), so display-optimised Inter would
+  have meant switching font files.
+- **B (Poppins H1/H2 only):** keeps the current Roxem voice. `layout.tsx` documents Poppins as the
+  typeface of Roxem's own presentations, and the colour scheme comes from the same deck, so the
+  pairing is part of the brand, not a web-only choice.
+
+Chosen: **B**. Poppins is now used only by `.type-display`, `.type-heading-lg` and
+`.type-heading-sm` (H1/H2). H3, card titles, FAQ questions, navigation and all UI use Inter.
+The base rule that put Poppins on every `h1–h4` was removed, so the family always comes from a
+token. No font dependency was added or removed (Poppins 500 is still loaded but now unused by text;
+it can be dropped later if nothing needs it).
+
+### 2.3 Token tables (all in `src/app/globals.css`)
+
+**Type scale** (`--text-*` in `@theme`, one `.type-*` class per role):
+
+| Token / class | Size | Family · weight | Line height | Tracking | Default colour role | Use |
+|---|---|---|---|---|---|---|
+| `caption` | 12 px | Inter 400 | 1.5 | 0 | secondary / muted | captions, footnotes, chart notes |
+| `small` | 14 px | Inter 400 | 1.55 | 0 | secondary | secondary info, nav, footer, tables |
+| `body` | 16 px | Inter 400 | 1.65 | 0 | secondary (primary for emphasis) | standard content (html default) |
+| `body-lg` | 17 → 18 px | Inter 400 | 1.65 | 0 | secondary | prose blocks (`.prose-roxem`), key descriptions |
+| `lead` | 18 → 21 px | Inter 400 | 1.55 | −0.006em | secondary | selected introductions |
+| `heading-xs` | 20 px | Inter 600 | 1.35 | −0.012em | primary | H3, card titles, FAQ questions |
+| `heading-sm` | 24 → 30 px | Poppins 600 | 1.2 | −0.018em | primary | H2 subsections (article sections, form titles) |
+| `heading-lg` | 30 → 48 px | Poppins 600 | 1.12 | −0.024em | primary | section H2, inner-page H1 |
+| `display` | 36 → 72 px | Poppins 600 | 1.08 | −0.028em | primary / on-dark | hero H1 (values unchanged) |
+| `button` | 16 px | Inter 500 | 1.25 | −0.005em | per variant | every button |
+| `label` (mono) | 12 px | Geist Mono 500, uppercase | 1.4 | 0.08em | accent (eyebrow) or secondary (panel label) | eyebrows, panel labels |
+| `data-sm` (mono) | 12 px | Geist Mono 400, tabular | 1.4 | 0 | secondary | axes, ranges, indices, annotations |
+| `data` (mono) | 14 px | Geist Mono 500, tabular | 1.4 | 0 | primary or accent | market identifiers, units |
+| `data-display` | 56 → 80 px | Inter 600, tabular | 1 | −0.04em | primary | named exception: big figures |
+| `data-unit` | 24 px | Inter 500 | 1 | −0.01em | accent | unit next to `data-display` |
+
+Fluid values use `clamp()`; the hero `display` value is identical to before. Colour roles map to
+the existing palette: primary = `ink` / `snow`, secondary = `ink-2` / `mist`, muted = `mist-2`
+(dark only), on-dark = `snow`, accent = `orange-ink` (light) / `orange` (dark). The tokens also
+exist as Tailwind utilities (`text-caption`, `text-small`, …) for responsive overrides.
+
+`data-display` currently equals the "30+ år" figures (no visual change there). It is **not**
+applied to the 50 Hz display (136 px) or the calculator figures (30 px); step 4 decides.
+
+**Section spacing** (defined, not yet assigned; `.section-y` keeps the current
+`clamp(4.5rem, 3rem + 6vw, 8.5rem)`, i.e. 72 → 134 px):
+
+| Token | Mobile → desktop | Class |
+|---|---|---|
+| `--spacing-section-major` | 80 → 152 px | `.section-y-major` / `py-section-major` |
+| `--spacing-section-standard` | 56 → 104 px | `.section-y-standard` |
+| `--spacing-section-compact` | 44 → 72 px | `.section-y-compact` |
+
+The unused `.section-y-sm` was removed (replaced by the three above).
+
+**Internal spacing** (Tailwind utilities such as `mt-heading-intro`):
+
+| Token | Value | Applied now |
+|---|---|---|
+| `eyebrow-heading` | 20 px | `SectionHeading`, `PageIntro` (same value as before) |
+| `heading-intro` | 24 px | `SectionHeading` lead (same value as before) |
+| `intro-content` | 40 → 64 px | not yet (step 3) |
+| `component-gap` | 24 → 40 px | not yet |
+| `block-gap` | 64 → 96 px | not yet |
+
+**Interaction:** `--size-touch` 44 px; `.hit-area` (44 × 44 px minimum interaction area via
+`::after`, visual size unchanged); `.focus-ring-within` (ring on a wrapper when a hidden control
+inside has focus).
+
+**Focus:** one `:focus-visible` style for every background: 2 px orange outline at 2 px offset over
+a 2 px midnight band (`box-shadow`). The midnight band carries it on cream, white and orange
+(14.2:1 / 15.4:1 / 6.6:1); the orange ring carries it on midnight and navy (6.6:1 / 5.6:1). Fields
+keep their border change and get the same ring; the range thumb gets the same two-band ring. The
+old per-context `.on-dark` focus rule is gone; `on-dark` classes remain in markup as harmless
+context markers (no CSS uses them now).
+
+### 2.4 Typography before / after
+
+| Measure (homepage, 1440 px, visible HTML + SVG text) | Step 1 (`0cc1389`) | Before step 2 (`43fdbb8`) | After step 2 |
+|---|---|---|---|
+| Distinct size/weight combinations | 29 | 30 | **21** |
+| …including family | 36 | 36 | **25** |
+| Smallest visible text | 7.8 px | 7.8 px (f₀ subscript), 10 px mono | **12 px** |
+
+The 21 remaining combinations at 1440 px: the scale roles (12/400, 12/500, 14/400, 14/500,
+16/400, 16/500, 18/400, 20/600, 21/400, 48/600, 72/600) plus named exceptions: 12.2/400 (SVG
+labels drawn to stay ≥ 12 px), 18/600 (inline `<strong>` in prose), 20.8/500 (logo wordmark),
+21/600 (EnergyFlow SVG node titles, step 5), 24/500 (`data-unit`), 30/600 (calculator figures,
+step 4), 36/500 (team monogram, step 6), 76.8/600 (`data-display`), 136/600 (50 Hz, step 4).
+
+Supporting pages after (1440 px): /tjansten 12 combinations, /marknaden 15, /kontakt 10; minimum
+12 px on all three. Smallest text at 390 px and 320 px: 12 px on the homepage, /tjansten and
+/marknaden (SVG text measured at its rendered scale).
+
+**Visible type changes to review:**
+- Body copy is 16 px everywhere (was 17 px mobile / 18 px desktop). Prose blocks stay at 17 → 18 px
+  via `.prose-roxem` (`body-lg`).
+- Section H2 44 → 48 px. Inner-page H1 56 → 48 px (`heading-lg`). Article H2 on /tjansten,
+  /marknaden and /integritetspolicy 44 → 30 px (`heading-sm`), which gives those long pages a
+  clear H1 / H2 / H3 hierarchy (48 / 30 / 20).
+- H3 card titles, team names, FAQ questions: Poppins 600 / Inter 500 → Inter 600 20 px.
+- Navigation, footer, hero trust row: 15 → 14 px.
+- 10–11 px mono raised to 12 px (hero panel axes, FrequencyBand, MarketTimescale, calculator
+  ranges and badges). The f₀ subscript is now the label size (12 px) on a lowered baseline.
+
+**Monospace restricted / headings fixed:**
+- "Så hänger det ihop" (`h3`, was a 12 px mono label) → `heading-xs`.
+- Calculator results panel title (`h3`, was a mono label) → `heading-xs`.
+- Footer column headings (`h2`, were mono labels) → Inter 14/500 in `snow`.
+- Mono kept only for eyebrows, panel labels, axes, units, market identifiers (FCR-N, aFRR…),
+  indices and data values. Process-step, flow and list numbering still use mono `label`/`data-sm`
+  (numbering itself is step 3).
+
+### 2.5 Buttons
+
+One system in `src/components/ui/Button.tsx`: `ButtonLink` (links), `Button` (`<button>`),
+`buttonClasses()`, `Arrow`.
+
+| | Standard | Compact |
+|---|---|---|
+| Height | 48 px (`min-h-12`) | 40 px ≥ 1024 px, 44 px below (`min-h-11 lg:min-h-10`) |
+| Padding | 24 px | 16 px |
+| Type | `.type-button` (16/500) | same |
+| Radius / border | 4 px / 1 px on every variant | same |
+| Icon | 16 px interface arrow, 8 px gap, nudges 2 px on hover | same |
+
+Variants: `primary` (orange, midnight text 6.6:1), `secondary-light` (border `field`, 3.44:1 on
+paper, was 1.5:1), `secondary-dark` (border `mist-2`, 6.06:1 on midnight, was 2.2:1),
+`tertiary-light` / `tertiary-dark` (underlined text button). States: hover (colour/border), active
+(1 px press), `focus-visible` (global ring), disabled / `aria-disabled` (50 % opacity,
+not-allowed cursor). No gradients or shadows. Heights are minimums: on very narrow screens the
+label may wrap instead of overflowing (only the calculator CTA at 320 px does, 58 px tall).
+
+**Inventory: destinations before → after** (extracted from the built HTML of every page; all 33
+rendered instances matched exactly):
+
+| Where | Before | After | Destination / action (unchanged) |
+|---|---|---|---|
+| Header | primary `sm` 40 px | primary compact | `bookingHref` = `/kontakt#formular` (external + new tab when `bookingUrl` is set) |
+| Mobile menu | hand-written orange link 56 px | `ButtonLink` primary standard, full width | same href; internal link still closes the menu |
+| Hero | primary `lg` 56 + arrow | primary standard + arrow | `/#berakna` |
+| Hero | secondary-dark `lg` 56 | secondary-dark standard | `/#sa-fungerar-det` |
+| Calculator | `Link` + `buttonClasses(primary, lg)` | `ButtonLink` primary standard + arrow | `/kontakt#formular`, `onClick` → `saveSnapshot(buildSnapshot(…))` |
+| Market (05) | secondary-dark `md` + arrow | secondary-dark standard + arrow | `/marknaden` |
+| Team (07) | secondary-light `md` + arrow | secondary-light standard + arrow | `/om-oss` |
+| BookingCTA (home, /tjansten, /marknaden, /om-oss) | primary `lg` + arrow / secondary-dark `lg` | primary / secondary-dark standard | `bookingHref` / `/kontakt` |
+| /tjansten InlineCTA | secondary-dark `md` / primary `md` | standard | `/#berakna` / `bookingHref` |
+| /marknaden sources | secondary-light `md` + arrow | standard | `/kontakt` |
+| /kontakt "Boka en tid" (only with `bookingUrl`) | primary `md` + arrow, external | standard | `bookingUrl`, new tab |
+| /kontakt form submit | hand-written orange `<button>` 56 px | `Button` primary standard, `type="submit"` | submits form; disabled + spinner while sending |
+| /kontakt "Ta bort / Bifoga igen" (only with a calculator snapshot) | underlined text `<button>` 14 px | `Button` tertiary-light compact | toggles `includeCalc` |
+| 404 | primary `md` + arrow / secondary-dark `md` | standard | `/` / `/kontakt` |
+
+Not buttons, kept as controls: unit toggles, status segmented radio, pause/play, mobile menu
+toggle, FAQ `<summary>`, header "Logga in" link, skip link.
+
+### 2.6 Icons
+
+`src/components/ui/icons.tsx`: every icon takes `size` — `"interface"` 16 px (default),
+`"feature"` 20 px, or a number for diagram geometry. Stroke width is recalculated so every icon
+draws ≈ 1.25 px regardless of size. New `FeatureIcon` (40 × 40 box, 20 px glyph, tones `light`,
+`dark`, `accent`, `success`). New glyphs `IconArrowRight`, `IconChevronDown` replace the one-off
+SVGs in `Button`, both selects and the FAQ toggle (now `IconPlus`). Same drawing style, no library.
+
+Applied: process steps (48/24 → 40/20 FeatureIcon, timeline lines realigned), EnergyFlow mobile
+list, contact success, all interface icons (lock, mail, phone, pin, calendar, LinkedIn, warn,
+check, info, minus, pause/play, chevron, plus).
+
+Orange removed where it carried no meaning: process step 4 (box and glyph), BookingCTA contact
+icons (→ `mist`), /kontakt contact and calendar icons (→ `ink-2`). Orange kept where it means
+something: Roxem's own node in the flow diagram (`accent`), calculator market-fit status and
+warning icons, the pulse mark.
+
+### 2.7 Touch targets (390 px, measured on the local build)
+
+| Control | Step 1 | After |
+|---|---|---|
+| kW/MW, kWh/MWh toggles | 32 × 44 | visible 32 × 44, **interaction 44 × 44** (`.hit-area`); neighbours do not overlap (verified with `elementFromPoint`) |
+| FAQ | whole `<summary>` 72–96 px, icon 28 px | whole row 94 px (390) / 72 px (1440), icon 32 px; click at the row edge opens it |
+| Animation pause | 36 × 75 | visible 36 × 75, **interaction 44 × 75** |
+| Calculator sliders | 44 px tall input, thumb 20 (WebKit) / 16 (Firefox) | 44 px tall input, **thumb 24 / 20** |
+| Status toggle | 48 px | 48 px (174 px wide each) |
+| Use-case select | 48 px | 48 px |
+| Standard buttons | 48 / 56 | 48 |
+| Header "Logga in" + compact button | 40 (desktop only) | 40 (desktop only; compact is 44 below 1024) |
+| Mobile menu button | 44 | 44 |
+| Mobile menu e-mail / login links | ≈ 27 | 44 |
+| /kontakt "Logga in på kundsidan", team LinkedIn links | ≈ 26 | 44 |
+
+### 2.8 Validation (all executed)
+
+| Check | Result |
+|---|---|
+| `tsc --noEmit` | pass (run via `./node_modules/.bin/tsc`; `npx` tries the npm registry, which the sandbox blocks) |
+| `eslint .` | pass |
+| `next build --webpack` | pass, all 13 routes generated |
+| Calculator, same script on before and after builds | identical: unit switch kW↔MW and kWh↔MWh (value and suffix convert), typed value → slider position, slider → text value, status radio, select, percent slider → output, validation message ("Ange ett värde mellan 10 och 50000 kW."), settled results `6,7 h · 0,6 MW · 7 446` and the same market-fit list |
+| Keyboard (real key events) | ArrowRight ×3 on a slider 40 → 55 %; Space on MWh and Enter on kWh toggle the unit; Tab order effect slider → kWh → MWh; focus ring computes to orange outline + midnight band |
+| FAQ | opens from the row edge, closes again (native `<details>`, no JS) |
+| Animation | pause sets `data-paused="true"` and `animation-play-state: paused`; play resumes |
+| Mobile navigation | opens (`aria-expanded`, panel visible, `main` inert), all 8 links correct, Escape closes and returns focus |
+| Button destinations | 33/33 identical on all 7 pages (2.5) |
+| Contrast, homepage 390 px (330 text nodes) and /tjansten, /marknaden, /kontakt 1440 px | no text below 4.5:1; lowest 5.6:1 (the eyebrow numerals that were 3.83:1 are fixed by removing `opacity-80`). Secondary button borders 6.06:1 dark / 3.44:1 light. Focus ring as in 2.3 |
+| Horizontal overflow | homepage 0 at 320 / 375 / 390 / 1440, nothing clipped (hyphenation now breaks "intäkts-potentialen" at 320). /tjansten and /marknaden 0 at 320 / 390. /kontakt 0 at 320 |
+
+Two pre-existing mobile overflows found and fixed with the smallest change:
+1. **Calculator at 320 px** (41 px overflow before, from the no-wrap 56 px CTA): buttons now allow
+   wrapping (`min-h` instead of fixed height).
+2. **/marknaden and /tjansten at 390 px** (356 px overflow before): the table's
+   `min-w-[44rem]` widened the single grid column. `min-w-0` on the article and aside lets the table
+   scroll inside its own region, as intended.
+
+### 2.9 Deferred to later steps
+
+**Step 3 (structure)**
+- Assign `.section-y-major/-standard/-compact` and the internal spacing tokens; remove ad hoc margins.
+- Numbering (eyebrow 01–08, steps, lists) is untouched.
+- "Så hänger det ihop" is now a real H3 (`heading-xs`); still sits directly above ProcessSteps.
+- Inner-page H1 and section H2 are both 48 px on /om-oss; consider whether intros need more weight.
+- `on-dark` classes are now unused by CSS and can be removed when sections are reworked.
+
+**Step 4 (hero, 50 Hz, calculator)**
+- `data-display` / `data-unit` exist; apply to the 50 Hz display (136 px, "Hz" 30/600) and the
+  calculator figures (30/600; estimate range 20/600) as part of the recomposition.
+- Calculator results title changed from a mono label to `heading-xs` (heading rule); review in the restyle.
+- Hero buttons are 48 px (were 56). f₀ subscript is now 12 px. No clipping measured at 320 px any
+  more; confirm when recomposing the hero.
+
+**Step 5 (diagrams)**
+- **FrequencyBand:** 12 px tick labels do not fit 0.1 Hz apart. Below 640 px only 49,5 / 50,0 / 50,5
+  show; from 640 px all ticks except 50,0 (the orange centre line marks it). Rework the axis.
+- **EnergyFlowDiagram:** the desktop SVG now starts at 1280 px (was 1024) so its labels render ≥ 12 px
+  (labels 12.2 units, scale ≥ 0.988); 1024–1279 px use the vertical list. Connector labels switched
+  from Geist Mono to Inter to fit the 66-unit gaps. Node titles (21 units) and icons (26) untouched.
+- **PowerEnergyDiagram (/marknaden):** labels drawn at 12–15 viewBox units rendered at 4.5–7 px on
+  phones (hidden until now by the overflow bug). The SVG now has `min-width: 40rem` (scale ≥ 1) and
+  scrolls sideways in a focusable region below ≈ 700 px container width, including 1024–1279 px.
+  Rebuild with HTML labels or responsive geometry.
+
+**Step 6 (team)**
+- Monogram (36/500 mono) untouched. Team bio now 16 px; "år" uses `data-unit`.
+
+**Step 7 (final QA)**
+- /om-oss, /integritetspolicy and the 404 page were **not rendered** in this step: the in-app
+  browser refused to open further local files late in the session. They use the same shared
+  components that were verified elsewhere, and the build passes, but they still need a visual
+  check and an overflow/contrast pass.
+- Table-of-contents links are ≈ 33 px tall (meets the 24 px AA minimum, not 44 px).
+- Save after-screenshots with `docs/step2/capture.sh`.
+
+### 2.10 Files
+
+- Design system: `src/app/globals.css`, `src/components/ui/Button.tsx`, `src/components/ui/icons.tsx`,
+  `src/components/ui/SectionHeading.tsx`.
+- Migrated: every component in `src/components/{home,layout,calculator,diagrams,faq,team,contact}`,
+  `src/components/ui/Pending.tsx`, `src/app/{kontakt,marknaden,om-oss,tjansten}/page.tsx`,
+  `src/app/not-found.tsx`, `src/app/layout.tsx` (comment only).
+- Tooling: `docs/tools/static-preview.py`, `docs/step2/capture.sh`.
+- Logic untouched: `src/lib/**` (calculator engine, assumptions, lead snapshot, contact), content
+  files, SEO, API route, analytics (none).
+
+### 2.11 Open questions for the owner
+
+1. Body copy is now 16 px (was 18 px on desktop) and prose 18 px. Happy with that density?
+2. Poppins 500 is loaded but no longer used by any text. Drop it in a later step?
+3. Run `docs/step2/capture.sh` to archive the after-screenshots.

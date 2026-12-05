@@ -11,6 +11,7 @@ import { assessBattery, estimateRevenue } from "@/lib/calculator/engine";
 import { buildSnapshot, saveSnapshot } from "@/lib/calculator/lead";
 import type { CalculatorInput, InstallationStatus, UseCase } from "@/lib/calculator/types";
 import { formatEnergy, formatHours, formatPower } from "@/lib/format";
+import { IconChevronDown } from "@/components/ui/icons";
 import { CalculatorResults } from "./CalculatorResults";
 import { PercentField, QuantityField, SegmentedRadio } from "./fields";
 
@@ -103,14 +104,7 @@ export function RevenueCalculator() {
                 </option>
               ))}
             </select>
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 16 16"
-              className="pointer-events-none absolute top-1/2 right-3.5 h-4 w-4 -translate-y-1/2 text-mist"
-              fill="none"
-            >
-              <path d="M4 6l4 4 4-4" stroke="currentColor" strokeWidth="1.5" />
-            </svg>
+            <IconChevronDown className="pointer-events-none absolute top-1/2 right-3.5 -translate-y-1/2 text-mist" />
           </div>
         </div>
 

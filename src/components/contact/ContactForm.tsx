@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type FormEvent } from "react";
-import { IconCheck, IconWarn } from "@/components/ui/icons";
+import { Button } from "@/components/ui/Button";
+import { FeatureIcon, IconCheck, IconChevronDown, IconWarn } from "@/components/ui/icons";
 import { company } from "@/config/site";
 import { clearSnapshot, parseSnapshot, readSnapshotRaw } from "@/lib/calculator/lead";
 import {
@@ -124,10 +125,8 @@ export function ContactForm() {
   if (status === "success") {
     return (
       <div className="border border-line bg-card p-8 sm:p-10" role="status">
-        <span className="grid h-12 w-12 place-items-center bg-success text-white" aria-hidden="true">
-          <IconCheck className="h-6 w-6" />
-        </span>
-        <h2 ref={successRef} tabIndex={-1} className="type-h2 mt-6 text-ink outline-none">
+        <FeatureIcon icon={IconCheck} tone="success" />
+        <h2 ref={successRef} tabIndex={-1} className="type-heading-sm mt-6 text-ink outline-none">
           Tack – vi har tagit emot din förfrågan.
         </h2>
         <p className="mt-4 max-w-md text-ink-2">
@@ -151,7 +150,7 @@ export function ContactForm() {
     <label htmlFor={name} className="block font-medium text-ink">
       {fieldLabels[name]}
       {optional ? (
-        <span className="ml-2 text-sm font-normal text-ink-2">(valfritt)</span>
+        <span className="type-small ml-2 text-ink-2">(valfritt)</span>
       ) : (
         <span className="ml-1 text-orange-ink" aria-hidden="true">
           *
@@ -162,8 +161,8 @@ export function ContactForm() {
 
   const errorText = (name: FieldName) =>
     errors[name] ? (
-      <p id={`${name}-error`} className="mt-2 flex items-start gap-1.5 text-sm text-danger">
-        <IconWarn className="mt-0.5 h-4 w-4 shrink-0" />
+      <p id={`${name}-error`} className="type-small mt-2 flex items-start gap-1.5 text-danger">
+        <IconWarn className="mt-0.5" />
         {errors[name]}
       </p>
     ) : null;
@@ -176,10 +175,10 @@ export function ContactForm() {
       aria-busy={status === "submitting"}
       className="relative border border-line bg-card p-6 sm:p-10"
     >
-      <h2 id="formular-rubrik" className="type-h3 text-ink">
+      <h2 id="formular-rubrik" className="type-heading-sm text-ink">
         Skicka en förfrågan
       </h2>
-      <p className="mt-2 text-sm text-ink-2">
+      <p className="type-small mt-2 text-ink-2">
         Fält markerade med <span className="text-orange-ink">*</span> är obligatoriska.
       </p>
 
@@ -193,7 +192,7 @@ export function ContactForm() {
           <p className="font-medium text-danger">
             {errorEntries.length === 1 ? "Ett fält behöver rättas:" : `${errorEntries.length} fält behöver rättas:`}
           </p>
-          <ul className="mt-2 space-y-1 text-sm">
+          <ul className="type-small mt-2 space-y-1">
             {errorEntries.map(([name, msg]) => (
               <li key={name}>
                 <a href={`#${name}`} className="text-danger underline underline-offset-2">
@@ -208,7 +207,7 @@ export function ContactForm() {
       {status === "error" ? (
         <div ref={errorRef} tabIndex={-1} role="alert" className="mt-6 border-l-2 border-danger bg-[#fdf3f2] p-4 outline-none">
           <p className="font-medium text-danger">Förfrågan kunde inte skickas.</p>
-          <p className="mt-1 text-sm text-ink">
+          <p className="type-small mt-1 text-ink">
             {errorKind === "not_configured"
               ? "Formuläret är inte aktiverat ännu. "
               : errorKind === "rate_limited"
@@ -313,16 +312,14 @@ export function ContactForm() {
                 </option>
               ))}
             </select>
-            <svg aria-hidden="true" viewBox="0 0 16 16" className="pointer-events-none absolute top-1/2 right-3.5 h-4 w-4 -translate-y-1/2 text-ink-2" fill="none">
-              <path d="M4 6l4 4 4-4" stroke="currentColor" strokeWidth="1.5" />
-            </svg>
+            <IconChevronDown className="pointer-events-none absolute top-1/2 right-3.5 -translate-y-1/2 text-ink-2" />
           </div>
           {errorText("batteryStatus")}
         </div>
 
         <div className="sm:col-span-2">
           {label("message")}
-          <p id="message-hint" className="mt-1 text-sm text-ink-2">
+          <p id="message-hint" className="type-small mt-1 text-ink-2">
             Berätta gärna om lagret (effekt, energi, leverantör) eller om investeringen du planerar.
           </p>
           <textarea
@@ -345,11 +342,11 @@ export function ContactForm() {
         <div className="mt-6 border border-line bg-paper p-4">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
-              <p className="text-sm font-medium text-ink">
+              <p className="type-small font-medium text-ink">
                 {includeCalc ? "Din beräkning bifogas" : "Beräkningen bifogas inte"}
               </p>
               {includeCalc ? (
-                <p className="tabular mt-1 text-sm text-ink-2">
+                <p className="type-small tabular mt-1 text-ink-2">
                   {formatPower(snapshot.input.powerKw)} · {formatEnergy(snapshot.input.energyKwh)} ·{" "}
                   {formatHours(snapshot.durationHours)} varaktighet
                   {snapshot.possibleMarkets.length > 0
@@ -358,13 +355,13 @@ export function ContactForm() {
                 </p>
               ) : null}
             </div>
-            <button
-              type="button"
+            <Button
+              variant="tertiary-light"
+              size="compact"
               onClick={() => setIncludeCalc((v) => !v)}
-              className="text-sm text-orange-ink underline underline-offset-4"
             >
               {includeCalc ? "Ta bort" : "Bifoga igen"}
-            </button>
+            </Button>
           </div>
         </div>
       ) : null}
@@ -383,7 +380,7 @@ export function ContactForm() {
         />
       </div>
 
-      <p className="mt-6 text-sm text-ink-2">
+      <p className="type-small mt-6 text-ink-2">
         Vi använder dina uppgifter för att besvara förfrågan. Läs mer i vår{" "}
         <Link href="/integritetspolicy" className="text-orange-ink underline underline-offset-4">
           integritetspolicy
@@ -391,10 +388,10 @@ export function ContactForm() {
         .
       </p>
 
-      <button
+      <Button
         type="submit"
         disabled={status === "submitting"}
-        className="mt-6 inline-flex h-14 w-full items-center justify-center gap-3 rounded-[4px] bg-orange px-6 font-medium text-midnight transition-colors hover:bg-orange-hover disabled:cursor-wait disabled:opacity-70 sm:w-auto"
+        className="mt-6 w-full disabled:cursor-wait sm:w-auto"
       >
         {status === "submitting" ? (
           <>
@@ -404,7 +401,7 @@ export function ContactForm() {
         ) : (
           "Skicka förfrågan"
         )}
-      </button>
+      </Button>
     </form>
   );
 }

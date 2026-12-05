@@ -12,7 +12,8 @@ import "./globals.css";
 /**
  * Typsnitten är självhostade (inga anrop till Google vid bygge eller besök).
  * Latin-delmängderna täcker svenska tecken (å, ä, ö, é).
- * Inter: brödtext. Poppins: rubriker (samma typsnittspar som Roxems presentationer).
+ * Inter: brödtext, H3 och nedåt, gränssnitt. Poppins: endast H1/H2 (samma typsnitt
+ * som Roxems presentationer). Geist Mono: mätvärden, enheter och tekniska etiketter.
  */
 const inter = localFont({
   src: "../../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2",

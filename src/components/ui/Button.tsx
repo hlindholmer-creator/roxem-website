@@ -1,69 +1,95 @@
 import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
+import { IconArrowRight } from "./icons";
 
-type Variant = "primary" | "secondary-dark" | "secondary-light" | "text-dark" | "text-light";
-type Size = "md" | "lg" | "sm";
+/**
+ * Knappsystem. En typografi (.type-button), en radie, en kantbredd.
+ *
+ * Storlekar
+ *  - standard: 48 px – kommersiella huvudhandlingar, hero, kontakt, konvertering
+ *  - compact:  40 px på skrivbord, 44 px under 1024 px – navigation och sekundära UI-handlingar
+ *
+ * Varianter
+ *  - primary:          orange, mörk text (6,6:1)
+ *  - secondary-light:  kant field (3,4:1 mot paper) på ljus yta
+ *  - secondary-dark:   kant mist-2 (6,1:1 mot midnight, 5,1:1 mot navy) på mörk yta
+ *  - tertiary-light / tertiary-dark: textknapp med understrykning, ingen kant
+ */
+export type ButtonVariant =
+  | "primary"
+  | "secondary-light"
+  | "secondary-dark"
+  | "tertiary-light"
+  | "tertiary-dark";
+export type ButtonSize = "standard" | "compact";
 
 const base =
-  "inline-flex items-center justify-center gap-2 rounded-[4px] font-medium leading-none whitespace-nowrap transition-[background-color,border-color,color,transform] duration-200 active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60";
+  "group type-button inline-flex max-w-full items-center justify-center gap-2 rounded-[4px] border text-center transition-[background-color,border-color,color,text-decoration-color,transform] duration-200 active:translate-y-px disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50";
 
-const variants: Record<Variant, string> = {
-  // Mörk text på orange: 6,9:1. Vit text på orange används inte (2,7:1).
-  primary: "bg-orange text-midnight hover:bg-orange-hover",
-  "secondary-dark":
-    "border border-line-dark-2 text-snow hover:border-mist hover:bg-white/5 on-dark",
-  "secondary-light":
-    "border border-line-strong text-ink hover:border-ink hover:bg-ink/[0.03]",
-  "text-dark": "text-snow hover:text-orange on-dark px-0!",
-  "text-light": "text-ink hover:text-orange-ink px-0!",
+const variants: Record<ButtonVariant, string> = {
+  primary:
+    "border-orange bg-orange text-midnight hover:border-orange-hover hover:bg-orange-hover",
+  "secondary-light": "border-field text-ink hover:border-ink hover:bg-ink/[0.04]",
+  "secondary-dark": "border-mist-2 text-snow hover:border-snow hover:bg-white/[0.06]",
+  "tertiary-light":
+    "border-transparent px-0! text-ink underline decoration-field underline-offset-[6px] hover:text-orange-ink hover:decoration-orange-ink",
+  "tertiary-dark":
+    "border-transparent px-0! text-snow underline decoration-mist-2 underline-offset-[6px] hover:text-orange hover:decoration-orange",
 };
 
-const sizes: Record<Size, string> = {
-  sm: "h-10 px-4 text-[0.9375rem]",
-  md: "h-12 px-5 text-base",
-  lg: "h-14 px-6 text-[1.0625rem]",
+const sizes: Record<ButtonSize, string> = {
+  // min-höjd i stället för fast höjd: på mycket smala skärmar får texten radbryta
+  // i stället för att knappen spränger sin behållare. En rad = exakt 48 / 44 / 40 px.
+  standard: "min-h-12 px-6 py-2",
+  compact: "min-h-11 px-4 py-1.5 lg:min-h-10",
 };
 
-type Props = {
-  href: string;
-  children: ReactNode;
-  variant?: Variant;
-  size?: Size;
-  external?: boolean;
-  arrow?: boolean;
+export function buttonClasses({
+  variant = "primary",
+  size = "standard",
+  className = "",
+}: {
+  variant?: ButtonVariant;
+  size?: ButtonSize;
   className?: string;
-} & Omit<ComponentProps<"a">, "href" | "children" | "className">;
+} = {}) {
+  return `${base} ${variants[variant]} ${sizes[size]} ${className}`;
+}
 
+/** Pil efter knapptext. Gränssnittsstorlek, följer textfärgen. */
 export function Arrow({ className = "" }: { className?: string }) {
   return (
-    <svg
-      viewBox="0 0 16 16"
-      fill="none"
-      aria-hidden="true"
-      className={`h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 ${className}`}
-    >
-      <path
-        d="M2 8h11M9 4l4 4-4 4"
-        stroke="currentColor"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
+    <IconArrowRight
+      size="interface"
+      className={`transition-transform duration-200 group-hover:translate-x-0.5 ${className}`}
+    />
   );
 }
+
+type CommonProps = {
+  children: ReactNode;
+  variant?: ButtonVariant;
+  size?: ButtonSize;
+  arrow?: boolean;
+  className?: string;
+};
+
+type LinkProps = CommonProps & {
+  href: string;
+  external?: boolean;
+} & Omit<ComponentProps<"a">, "href" | "children" | "className">;
 
 export function ButtonLink({
   href,
   children,
   variant = "primary",
-  size = "md",
+  size = "standard",
   external = false,
   arrow = false,
   className = "",
   ...rest
-}: Props) {
-  const cls = `group ${base} ${variants[variant]} ${sizes[size]} ${className}`;
+}: LinkProps) {
+  const cls = buttonClasses({ variant, size, className });
   const content = (
     <>
       <span>{children}</span>
@@ -90,5 +116,21 @@ export function ButtonLink({
   );
 }
 
-export const buttonClasses = (variant: Variant = "primary", size: Size = "md") =>
-  `group ${base} ${variants[variant]} ${sizes[size]}`;
+type ButtonProps = CommonProps & Omit<ComponentProps<"button">, "children" | "className">;
+
+export function Button({
+  children,
+  variant = "primary",
+  size = "standard",
+  arrow = false,
+  className = "",
+  type = "button",
+  ...rest
+}: ButtonProps) {
+  return (
+    <button type={type} className={buttonClasses({ variant, size, className })} {...rest}>
+      {children}
+      {arrow ? <Arrow /> : null}
+    </button>
+  );
+}

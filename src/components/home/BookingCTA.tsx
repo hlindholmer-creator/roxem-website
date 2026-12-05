@@ -17,15 +17,15 @@ export function BookingCTA({
       <div className="container-site section-y grid gap-14 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-7">
           <PulseMark className="h-6 w-12 text-orange" />
-          <h2 id="kontakta-oss" className="type-h2 mt-8 max-w-[18ch]">
+          <h2 id="kontakta-oss" className="type-heading-lg mt-8 max-w-[18ch]">
             {title}
           </h2>
           <p className="type-lead mt-6 max-w-[36rem] text-mist">{text}</p>
           <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-            <ButtonLink href={bookingHref} external={bookingIsExternal} size="lg" arrow>
+            <ButtonLink href={bookingHref} external={bookingIsExternal} arrow>
               Boka ett samtal
             </ButtonLink>
-            <ButtonLink href="/kontakt" variant="secondary-dark" size="lg">
+            <ButtonLink href="/kontakt" variant="secondary-dark">
               Kontakta oss
             </ButtonLink>
           </div>
@@ -38,21 +38,21 @@ export function BookingCTA({
           <p className="type-label text-mist">Direktkontakt</p>
           <ul className="mt-6 space-y-5">
             <li className="flex gap-4">
-              <IconMail className="mt-0.5 h-5 w-5 shrink-0 text-orange" />
-              <a href={`mailto:${company.email}`} className="text-lg underline decoration-line-dark-2 underline-offset-4 hover:decoration-orange">
+              <IconMail className="mt-1 text-mist" />
+              <a href={`mailto:${company.email}`} className="type-body-lg underline decoration-mist-2 underline-offset-4 hover:decoration-orange">
                 {company.email}
               </a>
             </li>
             {company.phone ? (
               <li className="flex gap-4">
-                <IconPhone className="mt-0.5 h-5 w-5 shrink-0 text-orange" />
-                <a href={company.phone.href} className="text-lg">
+                <IconPhone className="mt-1 text-mist" />
+                <a href={company.phone.href} className="type-body-lg">
                   {company.phone.display}
                 </a>
               </li>
             ) : null}
             <li className="flex gap-4 text-mist">
-              <IconPin className="mt-0.5 h-5 w-5 shrink-0 text-orange" />
+              <IconPin className="mt-1 text-mist" />
               <span>
                 {addressLines.map((l) => (
                   <span key={l} className="block">

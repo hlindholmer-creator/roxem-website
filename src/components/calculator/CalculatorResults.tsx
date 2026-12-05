@@ -1,7 +1,6 @@
 "use client";
 
-import Link from "next/link";
-import { Arrow, buttonClasses } from "@/components/ui/Button";
+import { ButtonLink } from "@/components/ui/Button";
 import { IconCheck, IconInfo, IconMinus, IconWarn } from "@/components/ui/icons";
 import { formatHours, formatMw, formatNumber, formatSek } from "@/lib/format";
 import type { Assessment, Estimate, MarketFit } from "@/lib/calculator/types";
@@ -28,11 +27,11 @@ function Figure({
   const shown = useAnimatedNumber(value);
   return (
     <div className="border-t border-line-dark-2 pt-4">
-      <dt className="text-sm text-mist">{label}</dt>
+      <dt className="type-small text-mist">{label}</dt>
       <dd className="tabular mt-1 text-[1.75rem] font-semibold tracking-tight text-snow sm:text-3xl">
         {format(shown)}
       </dd>
-      <dd className="mt-1 text-xs text-mist">{hint}</dd>
+      <dd className="type-caption mt-1 text-mist">{hint}</dd>
     </div>
   );
 }
@@ -63,15 +62,15 @@ export function CalculatorResults({
   return (
     <div className="border border-line-dark-2 bg-midnight">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line-dark-2 px-5 py-4 sm:px-7">
-        <h3 className="type-label text-snow">
+        <h3 className="type-heading-xs text-snow">
           {estimate ? "Indikativ intäktsbedömning" : "Teknisk förhandsbedömning"}
         </h3>
         {estimate?.dataset.isDemo ? (
-          <span className="border border-orange px-2 py-1 font-mono text-[0.6875rem] font-semibold tracking-wide text-orange">
+          <span className="type-label border border-orange px-2 py-1 text-orange">
             FIKTIVA DEMOVÄRDEN
           </span>
         ) : (
-          <span className="font-mono text-[0.6875rem] text-mist">Förenklad modell</span>
+          <span className="type-data-sm text-mist">Förenklad modell</span>
         )}
       </div>
 
@@ -98,10 +97,10 @@ export function CalculatorResults({
         </dl>
 
         <div className="mt-8">
-          <h4 className="text-sm font-medium text-snow">
+          <h4 className="type-small font-medium text-snow">
             Svenska kraftnäts reserver – teknisk matchning
           </h4>
-          <p className="mt-1 text-xs text-mist">
+          <p className="type-caption mt-1 text-mist">
             {possible} av {assessment.markets.length} reserver är tekniskt möjliga med
             angivna värden.
           </p>
@@ -113,15 +112,15 @@ export function CalculatorResults({
                   key={m.marketId}
                   className="grid grid-cols-[4.75rem_1fr] gap-x-3 gap-y-1 py-3 sm:grid-cols-[5.5rem_1fr_auto]"
                 >
-                  <span className="font-mono text-sm font-medium text-snow">{m.short}</span>
-                  <span className={`flex items-start gap-2 text-sm ${meta.cls}`}>
-                    <meta.Icon className="mt-0.5 h-4 w-4 shrink-0" />
+                  <span className="type-data text-snow">{m.short}</span>
+                  <span className={`type-small flex items-start gap-2 ${meta.cls}`}>
+                    <meta.Icon className="mt-0.5" />
                     <span>
                       {meta.label}
-                      <span className="mt-0.5 block text-xs text-mist">{m.explanation}</span>
+                      <span className="type-caption mt-0.5 block text-mist">{m.explanation}</span>
                     </span>
                   </span>
-                  <span className="tabular col-start-2 text-xs text-mist sm:col-start-3 sm:row-start-1 sm:text-right sm:text-sm">
+                  <span className="tabular col-start-2 text-caption text-mist sm:col-start-3 sm:row-start-1 sm:text-right sm:text-small">
                     {m.fit === "mojlig" || m.fit === "begransad" ? (
                       <>
                         <span className="sr-only">Största bud: </span>
@@ -140,8 +139,8 @@ export function CalculatorResults({
         {assessment.notes.length > 0 ? (
           <ul className="mt-5 space-y-2">
             {assessment.notes.map((n) => (
-              <li key={n} className="flex gap-2.5 text-sm text-mist">
-                <IconWarn className="mt-0.5 h-4 w-4 shrink-0 text-orange" />
+              <li key={n} className="type-small flex gap-2.5 text-mist">
+                <IconWarn className="mt-0.5 text-orange" />
                 {n}
               </li>
             ))}
@@ -152,22 +151,22 @@ export function CalculatorResults({
           <div className="mt-8 border-t border-line-dark-2 pt-6">
             <dl className="grid gap-5 sm:grid-cols-2">
               <div>
-                <dt className="text-sm text-mist">Bruttointäkt per år</dt>
+                <dt className="type-small text-mist">Bruttointäkt per år</dt>
                 <dd className="mt-1 text-xl font-semibold text-snow">
                   <Range low={estimate.grossSek.low} high={estimate.grossSek.high} />
                 </dd>
               </div>
               <div>
-                <dt className="text-sm text-mist">Uppskattad nettointäkt per år</dt>
+                <dt className="type-small text-mist">Uppskattad nettointäkt per år</dt>
                 <dd className="mt-1 text-xl font-semibold text-orange">
                   <Range low={estimate.netSek.low} high={estimate.netSek.high} />
                 </dd>
-                <dd className="mt-1 text-xs text-mist">
+                <dd className="type-caption mt-1 text-mist">
                   Motsvarar <Range low={estimate.monthlyNetSek.low} high={estimate.monthlyNetSek.high} /> per månad
                 </dd>
               </div>
             </dl>
-            <p className="mt-4 text-xs leading-relaxed text-mist">
+            <p className="type-caption mt-4 text-mist">
               Beräknat på {estimate.basisMarketShort}, den enskilt mest värdefulla
               marknaden enligt underlaget. Netto efter effektivitetsförluster,
               degradering, förvaltningsavgift och fasta driftkostnader. Underlag:{" "}
@@ -177,7 +176,7 @@ export function CalculatorResults({
         ) : (
           <div className="mt-8 border-l-2 border-orange bg-navy px-5 py-4">
             <h4 className="font-medium text-snow">Varför visar vi inga kronor här?</h4>
-            <p className="mt-2 text-sm leading-relaxed text-mist">
+            <p className="type-small mt-2 text-mist">
               Intäkterna avgörs av marknadspriser som varierar kraftigt mellan år,
               säsonger och timmar, och av hur ditt lager faktiskt får användas. En
               generell siffra riskerar att bli missvisande. I en individuell
@@ -188,22 +187,22 @@ export function CalculatorResults({
         )}
 
         <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <Link
+          <ButtonLink
             href="/kontakt#formular"
             onClick={onRequest}
-            className={`${buttonClasses("primary", "lg")} w-full sm:w-auto`}
+            arrow
+            className="w-full sm:w-auto"
           >
-            <span>Få en individuell bedömning</span>
-            <Arrow />
-          </Link>
-          <p className="text-xs text-mist sm:max-w-[14rem]">
+            Få en individuell bedömning
+          </ButtonLink>
+          <p className="type-caption text-mist sm:max-w-[14rem]">
             Dina värden följer med till förfrågan. Inga uppgifter sparas förrän du
             skickar.
           </p>
         </div>
       </div>
 
-      <p className="border-t border-line-dark-2 px-5 py-4 text-xs leading-relaxed text-mist sm:px-7">
+      <p className="type-caption border-t border-line-dark-2 px-5 py-4 text-mist sm:px-7">
         Bedömningen är indikativ och bygger på en förenklad modell av Svenska
         kraftnäts tekniska krav (minsta budstorlek och uthållighet). Den ersätter inte
         prekvalificering och tar inte hänsyn till styrsystem, mätning, nätanslutning

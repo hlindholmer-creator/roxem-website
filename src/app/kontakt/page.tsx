@@ -31,7 +31,7 @@ export default function ContactPage() {
             {bookingUrl ? (
               <div className="mt-10 border-t border-ink pt-6">
                 <p className="flex items-center gap-3 font-medium text-ink">
-                  <IconCalendar className="h-5 w-5 text-orange-ink" />
+                  <IconCalendar className="text-ink-2" />
                   Hellre ett samtal direkt?
                 </p>
                 <ButtonLink href={bookingUrl} external className="mt-4" arrow>
@@ -42,20 +42,20 @@ export default function ContactPage() {
 
             <address className="mt-10 space-y-6 border-t border-ink pt-6 not-italic">
               <div className="flex gap-4">
-                <IconMail className="mt-1 h-5 w-5 shrink-0 text-orange-ink" />
+                <IconMail className="mt-1 text-ink-2" />
                 <div>
-                  <p className="text-sm text-ink-2">E-post</p>
-                  <a href={`mailto:${company.email}`} className="text-lg text-ink underline decoration-line-strong underline-offset-4 hover:decoration-orange-ink">
+                  <p className="type-small text-ink-2">E-post</p>
+                  <a href={`mailto:${company.email}`} className="type-body-lg text-ink underline decoration-field underline-offset-4 hover:decoration-orange-ink">
                     {company.email}
                   </a>
                 </div>
               </div>
               {company.phone ? (
                 <div className="flex gap-4">
-                  <IconPhone className="mt-1 h-5 w-5 shrink-0 text-orange-ink" />
+                  <IconPhone className="mt-1 text-ink-2" />
                   <div>
-                    <p className="text-sm text-ink-2">Telefon</p>
-                    <a href={company.phone.href} className="text-lg text-ink">
+                    <p className="type-small text-ink-2">Telefon</p>
+                    <a href={company.phone.href} className="type-body-lg text-ink">
                       {company.phone.display}
                     </a>
                   </div>
@@ -64,9 +64,9 @@ export default function ContactPage() {
                 <Pending note="Verifierat telefonnummer saknas – fyll i company.phone i src/config/site.ts." />
               )}
               <div className="flex gap-4">
-                <IconPin className="mt-1 h-5 w-5 shrink-0 text-orange-ink" />
+                <IconPin className="mt-1 text-ink-2" />
                 <div>
-                  <p className="text-sm text-ink-2">Adress</p>
+                  <p className="type-small text-ink-2">Adress</p>
                   <p className="text-ink">
                     {company.legalName ?? company.brandName}
                     {addressLines.map((l) => (
@@ -78,15 +78,15 @@ export default function ContactPage() {
                 </div>
               </div>
               <div>
-                <p className="text-sm text-ink-2">Kontaktpersoner</p>
+                <p className="type-small text-ink-2">Kontaktpersoner</p>
                 <p className="text-ink">{team.map((t) => t.name).join(" och ")}</p>
               </div>
             </address>
 
             <div className="mt-10 border-t border-line pt-6">
-              <p className="text-sm text-ink-2">Befintlig kund?</p>
-              <a href={company.customerPortalUrl} className="mt-1 inline-flex items-center gap-2 text-ink underline-offset-4 hover:underline">
-                <IconLock className="h-4 w-4" />
+              <p className="type-small text-ink-2">Befintlig kund?</p>
+              <a href={company.customerPortalUrl} className="mt-1 inline-flex min-h-11 items-center gap-2 text-ink underline-offset-4 hover:underline">
+                <IconLock />
                 Logga in på kundsidan
               </a>
             </div>

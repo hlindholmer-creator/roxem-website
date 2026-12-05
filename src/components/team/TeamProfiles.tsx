@@ -33,24 +33,24 @@ export function TeamProfiles({ headingLevel = "h3" }: { headingLevel?: "h2" | "h
             )}
           </div>
           <div>
-            <H className="type-h3 text-ink">{p.name}</H>
+            <H className="type-heading-xs text-ink">{p.name}</H>
             {p.title ? (
-              <p className="mt-1 text-sm text-orange-ink">{p.title}</p>
+              <p className="type-small mt-1 text-orange-ink">{p.title}</p>
             ) : (
               <Pending note={`Verifierad titel för ${p.name}.`} />
             )}
             <p className="type-label mt-3 text-ink-2">
               {p.experienceYears} år {p.experienceArea}
             </p>
-            <p className="mt-3 text-[0.9375rem] leading-relaxed text-ink-2">{p.bio}</p>
+            <p className="type-body mt-3 text-ink-2">{p.bio}</p>
             {p.linkedinUrl ? (
               <a
                 href={p.linkedinUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-4 inline-flex items-center gap-2 text-sm text-ink underline-offset-4 hover:underline"
+                className="type-small mt-4 inline-flex min-h-11 items-center gap-2 text-ink underline-offset-4 hover:underline"
               >
-                <IconLinkedIn className="h-4 w-4" />
+                <IconLinkedIn />
                 {p.name} på LinkedIn
                 <span className="sr-only"> (öppnas i nytt fönster)</span>
               </a>

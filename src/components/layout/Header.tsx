@@ -11,7 +11,7 @@ export function Header() {
     <header className="on-dark sticky top-0 z-50 border-b border-line-dark bg-midnight">
       <a
         href="#main-content"
-        className="absolute left-4 top-3 z-[60] -translate-y-20 rounded-[4px] bg-orange px-4 py-2.5 text-sm font-medium text-midnight focus:translate-y-0"
+        className="type-small absolute left-4 top-3 z-[60] -translate-y-20 rounded-[4px] bg-orange px-4 py-2.5 font-medium text-midnight focus:translate-y-0"
       >
         Hoppa till innehållet
       </a>
@@ -25,13 +25,13 @@ export function Header() {
         <div className="hidden items-center gap-5 lg:flex">
           <a
             href={company.customerPortalUrl}
-            className="inline-flex h-10 items-center gap-2 rounded-[4px] text-[0.9375rem] text-mist transition-colors hover:text-snow"
+            className="type-small inline-flex h-10 items-center gap-2 rounded-[4px] text-mist transition-colors hover:text-snow"
           >
-            <IconLock className="h-4 w-4" />
+            <IconLock />
             Logga in
           </a>
           <span aria-hidden="true" className="h-5 w-px bg-line-dark-2" />
-          <ButtonLink href={bookingHref} external={bookingIsExternal} size="sm">
+          <ButtonLink href={bookingHref} external={bookingIsExternal} size="compact">
             Boka ett samtal
           </ButtonLink>
         </div>

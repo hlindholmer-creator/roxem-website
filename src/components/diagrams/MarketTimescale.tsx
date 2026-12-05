@@ -43,8 +43,8 @@ export function MarketTimescale() {
           {rows.map((r) => (
             <div key={r.name} className={`${cols} items-center`}>
               <div className="leading-tight">
-                <span className="font-mono text-sm text-snow">{r.name}</span>
-                <span className="mt-0.5 hidden text-xs text-mist md:block">{r.note}</span>
+                <span className="type-data text-snow">{r.name}</span>
+                <span className="type-caption mt-0.5 hidden text-mist md:block">{r.note}</span>
               </div>
               <div className="relative h-10">
                 {ticks.map((t) => (
@@ -70,7 +70,7 @@ export function MarketTimescale() {
             {ticks.map((t) => (
               <span
                 key={t.s}
-                className={`absolute font-mono text-[0.6875rem] whitespace-nowrap text-mist ${
+                className={`type-data-sm absolute whitespace-nowrap text-mist ${
                   t.s === 86400 ? "-translate-x-full" : "-translate-x-1/2"
                 } ${t.s === 10 || t.s === 600 ? "hidden sm:block" : ""}`}
                 style={{ left: `${pos(t.s)}%` }}
@@ -81,7 +81,7 @@ export function MarketTimescale() {
           </div>
         </div>
       </div>
-      <figcaption className="mt-6 text-xs leading-relaxed text-mist">
+      <figcaption className="type-caption mt-6 text-mist">
         Förenklad illustration av tidsskalor (logaritmisk axel). Orange markerar
         frekvenshållning, där batterier ofta är tekniskt väl lämpade. Bygger på{" "}
         <a href={SVK_SOURCE.url} className="underline underline-offset-2" target="_blank" rel="noopener noreferrer">

@@ -70,7 +70,7 @@ export function QuantityField({
         <label htmlFor={`${id}-input`} className="font-medium text-snow">
           {label}
         </label>
-        <div role="group" aria-label={`Enhet för ${label.toLowerCase()}`} className="flex border border-line-dark-2 text-xs">
+        <div role="group" aria-label={`Enhet för ${label.toLowerCase()}`} className="flex border border-line-dark-2">
           {units.map((u, i) => (
             <button
               key={u}
@@ -81,7 +81,7 @@ export function QuantityField({
                 setDraft(null);
                 setError(null);
               }}
-              className={`min-h-8 min-w-11 px-2.5 font-mono transition-colors ${
+              className={`hit-area type-data-sm min-h-8 min-w-11 px-2.5 transition-colors ${
                 unitIndex === i ? "bg-snow text-midnight" : "text-mist hover:text-snow"
               }`}
             >
@@ -90,7 +90,7 @@ export function QuantityField({
           ))}
         </div>
       </div>
-      <p id={`${id}-desc`} className="mt-1 text-sm text-mist">
+      <p id={`${id}-desc`} className="type-small mt-1 text-mist">
         {description}
       </p>
       <div className="mt-3 flex items-stretch">
@@ -111,14 +111,14 @@ export function QuantityField({
             setDraft(null);
             setError(null);
           }}
-          className="field-dark tabular w-full text-lg"
+          className="field-dark type-body-lg tabular w-full"
         />
-        <span className="grid min-w-16 place-items-center border border-l-0 border-mist-2 px-3 font-mono text-sm text-mist" aria-hidden="true">
+        <span className="type-data grid min-w-16 place-items-center border border-l-0 border-mist-2 px-3 text-mist" aria-hidden="true">
           {units[unitIndex]}
         </span>
       </div>
       {error ? (
-        <p id={`${id}-err`} className="mt-2 text-sm text-danger-dark" role="alert">
+        <p id={`${id}-err`} className="type-small mt-2 text-danger-dark" role="alert">
           {error}
         </p>
       ) : null}
@@ -138,7 +138,7 @@ export function QuantityField({
         className="range mt-2"
         style={{ "--fill": `${pos / 10}%` } as CSSProperties}
       />
-      <div className="flex justify-between font-mono text-[0.6875rem] text-mist" aria-hidden="true">
+      <div className="type-data-sm flex justify-between text-mist" aria-hidden="true">
         <span>{valueText(min)}</span>
         <span>{valueText(max)}</span>
       </div>
@@ -169,11 +169,11 @@ export function PercentField({
         <label htmlFor={id} className="font-medium text-snow">
           {label}
         </label>
-        <output htmlFor={id} className="tabular font-mono text-lg text-snow">
+        <output htmlFor={id} className="type-body-lg tabular font-mono text-snow">
           {value} %
         </output>
       </div>
-      <p id={`${id}-desc`} className="mt-1 text-sm text-mist">
+      <p id={`${id}-desc`} className="type-small mt-1 text-mist">
         {description}
       </p>
       <input
@@ -213,7 +213,7 @@ export function SegmentedRadio<T extends string>({
         {options.map((o, i) => (
           <label
             key={o.value}
-            className={`relative flex min-h-12 cursor-pointer items-center justify-center px-3 text-center text-[0.9375rem] transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-orange ${
+            className={`focus-ring-within relative flex min-h-12 cursor-pointer items-center justify-center px-3 text-center transition-colors ${
               i > 0 ? "border-l border-mist-2" : ""
             } ${value === o.value ? "bg-snow font-medium text-midnight" : "text-mist hover:text-snow"}`}
           >

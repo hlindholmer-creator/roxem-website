@@ -26,6 +26,12 @@ const rows: { name: string; bands: Band[] }[] = [
 
 const fmt = (f: number) => f.toFixed(1).replace(".", ",");
 
+/* Med 12 px etiketter får grannetiketterna kring 50,0 inte plats (0,1 Hz ≈ 30 px).
+   Under 640 px visas 49,5 / 50,0 / 50,5; därefter alla utom 50,0, som redan
+   markeras av den orange mittlinjen. Steg 5 ser över axeln. */
+const tickVisibility = (t: number) =>
+  t === 50 ? "sm:hidden" : t === 49.5 || t === 50.5 ? "" : "hidden sm:block";
+
 export function FrequencyBand({ tone = "light" }: { tone?: "light" | "dark" }) {
   const dark = tone === "dark";
   const text = dark ? "text-mist" : "text-ink-2";
@@ -49,7 +55,7 @@ export function FrequencyBand({ tone = "light" }: { tone?: "light" | "dark" }) {
         <div className="space-y-2.5">
           {rows.map((row) => (
             <div key={row.name} className="grid grid-cols-[5.5rem_1fr] items-center gap-3 sm:grid-cols-[6.5rem_1fr]">
-              <span className={`text-xs ${text}`} aria-hidden="true">
+              <span className={`type-caption ${text}`} aria-hidden="true">
                 {row.name}
               </span>
               <div className="relative h-8">
@@ -63,7 +69,7 @@ export function FrequencyBand({ tone = "light" }: { tone?: "light" | "dark" }) {
                   <span
                     key={b.label}
                     aria-hidden="true"
-                    className={`absolute top-0 bottom-0 flex items-center justify-center overflow-hidden rounded-[2px] font-mono text-[0.6875rem] font-medium whitespace-nowrap ${toneCls[b.tone]}`}
+                    className={`type-data-sm absolute top-0 bottom-0 flex items-center justify-center overflow-hidden rounded-[2px] font-medium whitespace-nowrap ${toneCls[b.tone]}`}
                     style={{ left: `${pos(b.from)}%`, width: `${pos(b.to) - pos(b.from)}%` }}
                   >
                     {b.label}
@@ -75,14 +81,14 @@ export function FrequencyBand({ tone = "light" }: { tone?: "light" | "dark" }) {
         </div>
 
         <div className="mt-3 grid grid-cols-[5.5rem_1fr] gap-3 sm:grid-cols-[6.5rem_1fr]" aria-hidden="true">
-          <span className={`text-xs ${text}`}>Hz</span>
+          <span className={`type-caption ${text}`}>Hz</span>
           <div className="relative h-5">
             {ticks.map((t) => (
               <span
                 key={t}
-                className={`tabular absolute -translate-x-1/2 font-mono text-[0.625rem] sm:text-[0.6875rem] ${
-                  t === 50 ? strong + " font-semibold" : text
-                } ${t === 49.7 || t === 50.3 ? "hidden sm:block" : ""}`}
+                className={`type-data-sm absolute -translate-x-1/2 ${
+                  t === 50 ? strong + " font-medium" : text
+                } ${tickVisibility(t)}`}
                 style={{ left: `${pos(t)}%` }}
               >
                 {fmt(t)}
@@ -91,7 +97,7 @@ export function FrequencyBand({ tone = "light" }: { tone?: "light" | "dark" }) {
           </div>
         </div>
       </div>
-      <figcaption className={`mt-4 text-xs leading-relaxed ${text}`}>
+      <figcaption className={`type-caption mt-4 ${text}`}>
         Aktiveringsintervall enligt{" "}
         <a
           href={SVK_SOURCE.url}
