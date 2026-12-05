@@ -4,7 +4,7 @@ Ny webbplats för Roxem (roxem.se): aktiv förvaltning av batterilager mot elmar
 stödtjänst- och flexibilitetsmarknader.
 
 **Stack:** Next.js 16 (App Router) · React 19 · TypeScript (strict) · Tailwind CSS 4 ·
-självhostade typsnitt (Inter, Geist Mono) · inga UI- eller animationsbibliotek.
+självhostade typsnitt (Poppins för rubriker, Inter för brödtext, Geist Mono för etiketter) · inga UI- eller animationsbibliotek.
 
 ## Kom igång
 
